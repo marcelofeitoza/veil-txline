@@ -39,21 +39,26 @@ Veil
 ### Briefly explain your Project
 
 ```text
-Veil is a Solana devnet prediction pool that keeps a player's pick out of
-on-chain account state while committed. The browser creates a non-extractable
-local signer and commits only a domain-separated SHA-256 digest. After the
-commit window, the server fetches an allowlisted TxLINE score proof; Veil's new
-Anchor-free Pinocchio program CPIs into the official TxLINE program's
-validate_stat_v2 instruction, requires its exact successful return, and derives
-the winner on-chain from the two final-score leaves. Winners reveal and claim an equal share;
-losing tickets may remain unopened, while zero-winner pools refund fixed stakes.
+Veil is a private prediction pool for fan communities. Friends commit match
+picks before kickoff so nobody can copy the crowd. TxLINE proves the final
+score, Solana settles the pool, and a losing pick may never need to open. The
+same privacy primitive can support friend circles, creator leagues, and
+sponsored pick'em contests without trusting an organizer to report results.
 
-The public historical-replay demo needs no wallet, account, purchase, token,
-credential, or paid service. Real devnet evidence includes a complete browser
-lifecycle and a two-participant pool with opposite sealed picks: one revealed
-winner claimed both 0.01 SOL test stakes, while the losing Position kept its
-outcome and recipient unset. This is devnet-only, unaudited selective
-disclosure—not wallet anonymity, live pre-event secrecy, or real-value wagering.
+The public walletless historical replay makes the complete lifecycle easy to
+judge. Under the hood, a non-extractable browser signer commits only a
+domain-separated SHA-256 digest. After the commit window, Veil's new Anchor-free
+Pinocchio program invokes the official TxLINE validate_stat_v2 instruction,
+requires its exact successful return, and derives the winner on chain from the
+two final-score leaves. Winners reveal and claim an equal share; losing tickets
+may remain unopened, while zero-winner pools refund fixed stakes.
+
+Real devnet evidence includes a two-player pool with opposite independently
+signed picks: one revealed winner claimed both 0.01 test SOL stakes, while the
+losing Position kept its outcome and recipient unset. The demo needs no wallet,
+account, purchase, token, credential, or paid service. This is devnet-only,
+unaudited selective disclosure—not wallet anonymity, live pre-event secrecy, or
+real-value wagering.
 ```
 
 ### Live and working MVP

@@ -157,10 +157,43 @@ footer {
   margin: 43px 0 0;
   max-width: 660px;
 }
+.hero-action {
+  align-items: center;
+  background: var(--acid);
+  color: var(--black);
+  display: inline-flex;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  gap: 24px;
+  letter-spacing: 0.09em;
+  margin-top: 30px;
+  min-height: 48px;
+  padding: 0 21px;
+  transition: 0.18s ease;
+}
+.hero-action:hover {
+  box-shadow: 0 8px 32px rgba(198, 255, 59, 0.18);
+  transform: translateY(-2px);
+}
+.hero-action:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.hero-action span {
+  font-size: 15px;
+}
+.hero-proof-note {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  margin: 40px 0 0;
+}
 .hero-metrics {
   display: flex;
   gap: 46px;
-  margin-top: 58px;
+  margin-top: 12px;
 }
 .hero-metrics div {
   border-left: 1px solid var(--line);

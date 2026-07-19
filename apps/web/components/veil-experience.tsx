@@ -530,32 +530,35 @@ export function VeilExperience({ config }: Readonly<{ config: PublicConfig }>) {
 
       <section className="hero" id="top">
         <div className="eyebrow">
-          COMMIT FIRST · PROVE LATER · REVEAL ONLY IF YOU WIN
+          PRIVATE PREDICTION POOLS · SETTLED BY TXLINE
         </div>
         <h1>
-          Your prediction
+          Pick with friends.
           <br />
-          <em>doesn&apos;t need an audience.</em>
+          <em>Not the crowd.</em>
         </h1>
         <p className="hero-copy">
           {isSurfpool
-            ? "Veil seals a binary World Cup pick, exercises the complete settlement flow against a synthetic local ABI fixture, and keeps a losing choice unopened forever."
-            : "Veil seals a binary World Cup pick before settlement, lets TxLINE prove the final score, and keeps a losing choice unopened forever."}
+            ? "Veil is built for fan groups to lock match picks before kickoff so nobody can copy the crowd. This local mode exercises the complete settlement flow against a synthetic ABI fixture."
+            : "Veil is built for fan groups to lock match picks before kickoff so nobody can copy the crowd. TxLINE proves the final score, Solana settles the pool, and losing tickets can stay sealed."}
         </p>
+        <a className="hero-action" href="#demo">
+          {isSurfpool ? "TRY THE LOCAL REPLAY" : "TRY THE DEVNET REPLAY"}
+          <span aria-hidden="true">↓</span>
+        </a>
+        <p className="hero-proof-note">VERIFIED SEPARATE DEVNET POOLED RUN</p>
         <div className="hero-metrics">
           <div>
-            <strong>SHA-256</strong>
-            <span>local commitment</span>
+            <strong>2 PLAYERS</strong>
+            <span>independent sealed picks</span>
           </div>
           <div>
-            <strong>PINOCCHIO</strong>
-            <span>fresh Solana program</span>
+            <strong>0.02 TEST SOL</strong>
+            <span>winner claimed both stakes</span>
           </div>
           <div>
-            <strong>V2 CPI</strong>
-            <span>
-              {isSurfpool ? "strict local ABI path" : "TxLINE proof settlement"}
-            </span>
+            <strong>1 UNOPENED</strong>
+            <span>losing ticket stayed sealed</span>
           </div>
         </div>
       </section>
@@ -573,7 +576,7 @@ export function VeilExperience({ config }: Readonly<{ config: PublicConfig }>) {
         </div>
       </section>
 
-      <section className="experience-grid">
+      <section className="experience-grid" id="demo">
         <article className="match-panel">
           <div className="panel-kicker">
             <span>

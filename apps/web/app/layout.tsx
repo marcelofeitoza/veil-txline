@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Veil — proof-settled prediction privacy",
+  title: "Veil — private prediction pools settled by TxLINE",
   description:
-    "Seal a World Cup prediction locally, settle against TxLINE on Solana, and reveal only a winning ticket.",
+    "Fan groups seal match picks so nobody can copy the crowd. TxLINE proves the score, Solana settles the pool, and losing picks can remain sealed.",
 };
 
 export default function RootLayout({
