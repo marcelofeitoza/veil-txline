@@ -20,7 +20,7 @@ unchecked.
       serialized transaction bytes, and 219455 compute units.
 - [ ] `TODO_PUBLIC_APP_URL` works in a clean signed-out browser without a
       wallet, account, fee, purchase, token, subscription, or credential.
-- [ ] `TODO_PUBLIC_REPOSITORY_URL` is public and corresponds to
+- [ ] `https://github.com/marcelofeitoza/veil-txline` is public and corresponds to
       `TODO_GIT_COMMIT_SHA`.
 - [ ] `TODO_DEMO_VIDEO_URL` is public, plays signed out, is at most five
       minutes, and shows the working app plus real TxLINE devnet evidence.
@@ -53,6 +53,9 @@ unchecked.
 - [x] Commit, real TxLINE resolve, winning reveal, finalization, and claim all
       succeeded in one clean browser-driven devnet flow, recorded in
       [`DEVNET_EVIDENCE.md`](DEVNET_EVIDENCE.md).
+- [x] Two independently funded opposite Positions shared one Market; only the
+      winner revealed and claimed both fixed stakes, while the losing Position
+      remained sealed.
 - [x] Losing-ticket/no-reveal refund was smoke-tested separately without
       publishing the ticket opening.
 - [ ] The complete flow is repeated successfully on the final public host.
@@ -74,8 +77,9 @@ unchecked.
       horizontal overflow.
 - [ ] Judge funding survives expected concurrent use without draining the
       protected authority reserve.
-- [ ] Distributed rate/budget limiting and spend alerts are configured for the
-      hosted deployment.
+- [x] Vercel WAF limits `POST /api/demo/session` to three requests per IP per
+      ten minutes; the application reserve remains the hard budget floor.
+- [ ] A devnet-authority balance/spend alert is monitored during judging.
 - [ ] Historical replay limitation is visible and stated in narration.
 
 ### Code Quality and Logic
@@ -157,35 +161,36 @@ unchecked.
 
 ### Brief technical documentation
 
-- [ ] Core idea and use case are in `docs/submission/SUBMISSION_DRAFT.md`.
-- [ ] Architecture and deterministic settlement logic are in `ARCHITECTURE.md`.
-- [ ] Exact manual program interface is in `spec/ABI.md`.
-- [ ] Security/privacy/trust limits are in `SECURITY.md`.
+- [x] Core idea and use case are in `docs/submission/SUBMISSION_DRAFT.md`.
+- [x] Architecture and deterministic settlement logic are in `ARCHITECTURE.md`.
+- [x] Exact manual program interface is in `spec/ABI.md`.
+- [x] Security/privacy/trust limits are in `SECURITY.md`.
 - [ ] Judge and local instructions are current and tested.
-- [ ] The submission names the exact TxLINE endpoint used:
+- [x] The submission names the exact TxLINE endpoint used:
 
   ```text
   GET https://txline-dev.txodds.com/api/scores/stat-validation
       ?fixtureId={fixtureId}&seq={sequence}&statKeys=1,2
   ```
 
-- [ ] The submission names the on-chain `validate_stat_v2` CPI and official
+- [x] The submission names the on-chain `validate_stat_v2` CPI and official
       TxLINE devnet program address.
 
 ### TxLINE feedback
 
 - [x] Engineering feedback from the public interface is documented in
       `docs/API_FEEDBACK.md`.
-- [ ] Add what worked during the real credentialed API call:
-      `TODO_REAL_API_POSITIVE_FEEDBACK`.
-- [ ] Add real service friction and any reported issue:
-      `TODO_REAL_API_FRICTION` / `TODO_TXODDS_ISSUE_OR_NONE`.
-- [ ] Feedback distinguishes documentation/local-fixture experience from an
+- [x] The real credentialed API success is recorded in
+      `docs/submission/SUBMISSION_DRAFT.md`.
+- [x] Real service friction and issue-report status are recorded in
+      `docs/submission/SUBMISSION_DRAFT.md`.
+- [x] Feedback distinguishes documentation/local-fixture experience from an
       actual TxLINE API request.
 
 ## Eligibility, law, IP, and data
 
-- [ ] A human natural person owns and submits the entry through Superteam.
+- [ ] An eligible real person, team, or company owns the entry, and a registered
+      human submitter files it through Superteam.
 - [ ] Every team member is at least 18, legally eligible, and listed; the team
       contains at most three people.
 - [ ] Work is original to this hackathon; public pre-existing dependencies are
@@ -216,7 +221,7 @@ Replace this entire table with final public values before submission.
 | Evidence                          | Final value                                                                                                                                                    |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Hosted app                        | `TODO_PUBLIC_APP_URL`                                                                                                                                          |
-| Public repository                 | `TODO_PUBLIC_REPOSITORY_URL`                                                                                                                                   |
+| Public repository                 | [github.com/marcelofeitoza/veil-txline](https://github.com/marcelofeitoza/veil-txline)                                                                         |
 | Submitted commit                  | `TODO_GIT_COMMIT_SHA`                                                                                                                                          |
 | Demo video                        | `TODO_DEMO_VIDEO_URL`                                                                                                                                          |
 | Veil program Explorer page        | [Devnet program](https://explorer.solana.com/address/2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ?cluster=devnet)                                              |

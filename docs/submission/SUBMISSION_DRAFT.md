@@ -4,9 +4,11 @@ Track: **Prediction Markets and Settlement**<br>
 Sponsor: **TxODDS / TxLINE**<br>
 Submission deadline: **July 19, 2026 at 23:59 UTC**
 
-This document is copy-ready only after every `TODO_...` value is replaced and
-the real-devnet gate is complete. The deterministic local Surfpool flow is not
-evidence that the upstream TxLINE program accepted a real proof.
+The real-devnet gate is complete and linked below. This document is copy-ready
+only after every remaining `TODO_...` value is replaced and the public host,
+demo video, submitted revision, and final release checks are verified. The
+deterministic local Surfpool flow alone is not evidence that the upstream
+TxLINE program accepted a real proof.
 
 ## Submission fields
 
@@ -16,7 +18,7 @@ evidence that the upstream TxLINE program accepted a real proof.
 | One-line pitch                        | A Solana prediction pool that keeps each pick sealed until TxLINE proves the final score, while a losing opening can remain private forever.                  |
 | Track                                 | Prediction Markets and Settlement                                                                                                                             |
 | Public app                            | `TODO_PUBLIC_APP_URL`                                                                                                                                         |
-| Public repository                     | `TODO_PUBLIC_REPOSITORY_URL`                                                                                                                                  |
+| Public repository                     | [github.com/marcelofeitoza/veil-txline](https://github.com/marcelofeitoza/veil-txline)                                                                        |
 | Demo video, no more than five minutes | `TODO_DEMO_VIDEO_URL`                                                                                                                                         |
 | Human team lead                       | `TODO_TEAM_LEAD_NAME`                                                                                                                                         |
 | Team members, maximum three total     | `TODO_TEAM_MEMBER_NAMES`                                                                                                                                      |
@@ -67,8 +69,10 @@ This transaction completes the real score-resolution/CPI gate. A separate
 same-market browser lifecycle also completed commit, real TxLINE resolution,
 winning reveal, finalization, and claim on devnet; its finalized signatures and
 the unopened-ticket refund path are recorded in
-[`DEVNET_EVIDENCE.md`](DEVNET_EVIDENCE.md). Public hosting remains a separate
-release requirement.
+[`DEVNET_EVIDENCE.md`](DEVNET_EVIDENCE.md). A second guarded run proved the
+actual pooled economics with two distinct funders: the only revealed winner
+claimed both fixed stakes while the losing Position remained sealed. Public
+hosting remains a separate release requirement.
 
 ## Short description
 
@@ -143,6 +147,11 @@ on-chain-proven facts.
 - Complete transaction: `885` bytes and `219455` confirmed CU
 - Confirmation: slot `477258047`, signature
   `5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq`
+- Shared-pool proof:
+  [two independently funded Positions](https://explorer.solana.com/address/EqT9xUgd792wcYGQR5EbFbrMUt8RM2GzcgxYCru9ieo6?cluster=devnet),
+  one revealed winner, a `20000000`-lamport payout from two `10000000`
+  stakes, and one losing Position still committed with its outcome and
+  recipient unset
 
 The REST sequence and source-record status remain API-selection metadata; they
 are not fields in TxLINE's V2 on-chain proof and are not promoted here as
@@ -175,6 +184,8 @@ pre-event secrecy.
   funder, and nonce.
 - Permissionless finalization, one-time claims/refunds, payout snapshotting,
   and tracked vault accounting that excludes rent and unsolicited donations.
+- Finalized two-participant devnet proof with opposite sealed picks, a real
+  TxLINE CPI, a two-stake winner payout, and an unopened losing Position.
 - Server-only TxLINE credentials, allowlisted replay markets, root-owner
   checks, transaction simulation, confirmation, and packet-size enforcement.
 - Deterministic synthetic Surfpool fixture, strict ABI double, native tests,
@@ -185,11 +196,11 @@ pre-event secrecy.
 
 ## Official judging-criteria alignment
 
-| Criterion                                                                                 | Evidence in Veil                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Submission proof still required                                                                             |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Core Functionality — smooth operation with live or simulated TxLINE data                  | The exact release bytecode completed a same-market browser lifecycle through real TxLINE resolution, winning reveal, finalization, and claim. The `885`-byte resolve for fixture `18222446`, score `3–1`, is [`4ni9mmA9...yjQs6i`](https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet); the claim is [`4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet). | Show the coherent lifecycle in the video and repeat it on the final public host.                            |
-| User Experience & Use Case — intuitive and compelling for soccer fans or analytical users | One guided primary action, no wallet extension, locally sealed ticket, countdowns, proof receipt, privacy disclosure, and Explorer links support a fan prediction-pool replay.                                                                                                                                                                                                                                                                                                                                                                          | Publish `TODO_PUBLIC_APP_URL`; complete the flow in a clean signed-out browser; record the successful path. |
-| Code Quality & Logic — clean, documented, deterministic resolution and validation         | Canonical ABI, strict codecs, deterministic score rule, bounded CPI input, explicit return-data verification, security model, and failure-path tests.                                                                                                                                                                                                                                                                                                                                                                                                   | Publish `TODO_PUBLIC_REPOSITORY_URL` at `TODO_GIT_COMMIT_SHA` and run the final release suite.              |
+| Criterion                                                                                 | Evidence in Veil                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Submission proof still required                                                                                                      |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Core Functionality — smooth operation with live or simulated TxLINE data                  | The exact release bytecode completed a same-market browser lifecycle through real TxLINE resolution, winning reveal, finalization, and claim. The `885`-byte resolve for fixture `18222446`, score `3–1`, is [`4ni9mmA9...yjQs6i`](https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet); the claim is [`4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet). | Show the coherent lifecycle in the video and repeat it on the final public host.                                                     |
+| User Experience & Use Case — intuitive and compelling for soccer fans or analytical users | One guided primary action, no wallet extension, locally sealed ticket, countdowns, proof receipt, privacy disclosure, and Explorer links support a fan prediction-pool replay.                                                                                                                                                                                                                                                                                                                                                                          | Publish `TODO_PUBLIC_APP_URL`; complete the flow in a clean signed-out browser; record the successful path.                          |
+| Code Quality & Logic — clean, documented, deterministic resolution and validation         | Canonical ABI, strict codecs, deterministic score rule, bounded CPI input, explicit return-data verification, security model, and failure-path tests.                                                                                                                                                                                                                                                                                                                                                                                                   | Pin [the public repository](https://github.com/marcelofeitoza/veil-txline) at `TODO_GIT_COMMIT_SHA` and run the final release suite. |
 
 ## TxLINE integration feedback
 

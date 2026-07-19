@@ -1,11 +1,15 @@
 # Finalized Solana Devnet Evidence
 
-This is the sanitized public evidence for Veil's browser-driven Solana devnet
-tests. Every transaction below is finalized. The browser used the real Veil and
-TxLINE devnet programs; no local TxLINE ABI stub was involved.
+This is the sanitized public evidence for Veil's guarded CLI pooled proof and
+browser-driven Solana devnet tests. Every transaction below is finalized. Each
+run used the real Veil and TxLINE devnet programs; no local TxLINE ABI stub was
+involved.
 
-This evidence does **not** claim that the application is publicly hosted. It
-also contains no credential, signer secret, ticket nonce, or raw TxLINE proof.
+This evidence does **not** claim that the application is publicly hosted. This
+document and the sanitized local artifacts contain no credential, signer
+secret, ticket nonce, or raw TxLINE API JSON response. The linked winning reveal
+and resolve transactions necessarily publish the winning opening and canonical
+encoded validation input on-chain.
 
 ## Result selection
 
@@ -21,7 +25,57 @@ also contains no credential, signer secret, ticket nonce, or raw TxLINE proof.
 
 Fixture, proof timestamp, scores, and root are recorded in Veil's on-chain
 receipt. Sequence `1306` is API-selection metadata and is not a field in
-TxLINE's V2 on-chain payload.
+TxLINE's V2 on-chain payload. Participant names are configured display metadata,
+not proof-bound V2 fields.
+
+## Two-participant pooled payout
+
+A guarded CLI run created two ephemeral participant keypairs, seeded each from
+the demo faucet, and had each distinct funder sign and fund one opposite-outcome
+Position. After the real TxLINE CPI resolved the shared Market, the runner
+revealed only the winning ticket. The winner then claimed both fixed stakes.
+
+- Market:
+  [`EqT9xUgd792wcYGQR5EbFbrMUt8RM2GzcgxYCru9ieo6`](https://explorer.solana.com/address/EqT9xUgd792wcYGQR5EbFbrMUt8RM2GzcgxYCru9ieo6?cluster=devnet)
+- Winning Position:
+  [`D4wP7WsNDjdkZ1Q8tzj7cVR8SqKbThQDYP7eYYoLT81D`](https://explorer.solana.com/address/D4wP7WsNDjdkZ1Q8tzj7cVR8SqKbThQDYP7eYYoLT81D?cluster=devnet)
+- Unopened losing Position:
+  [`EKHbmMXbuX7gEFgvTTai5pRYYwNswjmv12CqjgKe9HR7`](https://explorer.solana.com/address/EKHbmMXbuX7gEFgvTTai5pRYYwNswjmv12CqjgKe9HR7?cluster=devnet)
+- Winning participant:
+  [`8QRibJTuvEGRzUhBuUL9wpAUG6rJNEtMk2Co2ga38n9M`](https://explorer.solana.com/address/8QRibJTuvEGRzUhBuUL9wpAUG6rJNEtMk2Co2ga38n9M?cluster=devnet)
+- Losing participant:
+  [`5WkahzzhfJZ6nGCWSJ6PkYrHffrVvs4Q85Xw8iVvcHXL`](https://explorer.solana.com/address/5WkahzzhfJZ6nGCWSJ6PkYrHffrVvs4Q85Xw8iVvcHXL?cluster=devnet)
+
+| Step                       | Finalized transaction                                                                                                                                           |        Slot | Compute units |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: | ------------: |
+| Initialize and seed users  | [`2vkv7R9g...QcuCBPD`](https://explorer.solana.com/tx/2vkv7R9gB5j9xoyiS5mH6wQr5oWpyzCNdqL1zUg7vCJu4jKFExqEncTzzca7tqdbVDF6MotBzP4tQNZ17QcuCBPD?cluster=devnet)  | `477270555` |        `8342` |
+| Commit outcome `0`         | [`SfTBGHpN...mTvx8ZZ`](https://explorer.solana.com/tx/SfTBGHpNotTFEtmUue23HeNh19CdMtKaoKcYSydJu5AjBMHLvEKVY2EwL4CDZCBNB6ZMQCZEjjqho9izmTvx8ZZ?cluster=devnet)   | `477270558` |        `8201` |
+| Commit outcome `1`         | [`ZpHqF4DN...JSqVZhgL`](https://explorer.solana.com/tx/ZpHqF4DNwsE4bZQPCrdgArcAj5GFS1CrcYjryenAgofma2peCkzkeDqq61tJWWznMoAERdkB8qdvJwzJSqVZhgL?cluster=devnet)  | `477270562` |        `9701` |
+| Resolve through TxLINE CPI | [`54n176QK...K6JrFs9D`](https://explorer.solana.com/tx/54n176QKcfpNvkSWc5h5hsLoDqZeQjLfS7tJqTr36vUBFGERuMiqZ94DiYdhK32f56La8Un1dLkZeGoyK6JrFs9D?cluster=devnet) | `477270647` |      `219455` |
+| Reveal winner only         | [`3xN9NLRh...LRb22XK`](https://explorer.solana.com/tx/3xN9NLRhDbw6BQmqAQKVr8pCgo6u8srGGWUUSYTL3Db4pXHntUq3E4DSNw7mvnR6gtcEEj6Bf1FFSPMujLRb22XK?cluster=devnet)  | `477270651` |        `4348` |
+| Finalize pooled settlement | [`5H89ZbGf...GC3qouG`](https://explorer.solana.com/tx/5H89ZbGfehoRP158e5ntYWC1xKvmwL7y7y3znnmfhPy2iVhPUXmm6q2Y3QRJG1ekxKBeZgCuxkdJMxvorGC3qouG?cluster=devnet)  | `477270696` |        `2131` |
+| Claim two-stake payout     | [`2z1pAoWA...ogcKww25`](https://explorer.solana.com/tx/2z1pAoWABjd36qrtN2FEir1pC8vamoSggav9yF7jB5nB8qfdVUwHUaLpZdGK2qxBaqcXQvs5aotWxpydogcKww25?cluster=devnet) | `477270699` |        `5917` |
+
+The final Market state is `claims`: `totalPositions = 2`, `totalLocked =
+20000000`, `revealedWinners = 1`, `payoutPerWinner = 20000000`, and `totalPaid
+= 20000000` lamports. The winner's Position is `claimed` with outcome `1` and
+its recipient published. The losing Position remains `committed`; its on-chain
+recipient is the zero address and its outcome remains unset.
+
+This makes the pooled economics reproducible by a maintainer with the required
+project authority and TxLINE credentials, without persisting participant
+private keys or the losing opening:
+
+```sh
+pnpm devnet:pooled-proof -- --confirm-devnet-pooled-proof
+```
+
+The command requires the owner-only demo-authority key and TxLINE credential
+file described in the deployment guide. It stores only a sanitized, ignored
+`0600` evidence artifact. Ephemeral participant keys and the losing ticket nonce
+never leave process memory. The winning ticket nonce and canonical encoded
+validation input are published in their on-chain transactions as required by
+the protocol, but are not copied into the artifact.
 
 ## Winning browser lifecycle
 
@@ -66,14 +120,15 @@ A separate browser test committed a ticket but never revealed its opening:
 
 The final Market state is `refunds`, with `revealedWinners = 0` and
 `totalRefunded = 10000000` lamports. The Position state is `refunded`; its
-recipient and outcome remain unset. This proves the ticket opening was not
-published even though participation, funding, timing, and commitment metadata
-remain public.
+recipient and outcome remain unset. This establishes that no successful reveal
+was applied and that the opening is absent from final account state; account
+state alone cannot rule out a failed reveal transaction exposing instruction
+data. Participation, funding, timing, and commitment metadata remain public.
 
 ## Scope of the evidence
 
-These finalized records establish both the real TxLINE settlement boundary and
-Veil's commit → resolve → reveal → finalize → claim/refund state transitions on
-Solana devnet. They do not establish live pre-event secrecy, wallet anonymity,
-public-host availability, production security, an audit, or suitability for
-real-value wagering.
+These finalized records establish the real TxLINE settlement boundary, a
+two-participant pooled payout, and Veil's commit → resolve → reveal → finalize
+→ claim/refund state transitions on Solana devnet. They do not establish live
+pre-event secrecy, wallet anonymity, public-host availability, production
+security, an audit, or suitability for real-value wagering.
