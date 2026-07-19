@@ -191,6 +191,21 @@ VEIL_DEVNET_SMOKE_MARKET=<prepared-unresolved-market-address> \
 The resulting owner-only artifact is ignored by Git; publish only reviewed,
 sanitized facts such as those above.
 
+To reproduce the shared-pool economics with two independent ephemeral funders,
+opposite commitments, one winning reveal, and a two-stake payout, run:
+
+```sh
+pnpm devnet:pooled-proof -- --confirm-devnet-pooled-proof
+```
+
+This command loads the project-owned demo authority and TxLINE credentials from
+their ignored owner-only defaults, verifies the devnet genesis hash, and writes
+only sanitized, public-safe local evidence under `artifacts/devnet/`. It never
+persists participant keys, the losing ticket nonce, or the raw TxLINE API JSON
+response locally. The winning ticket nonce and canonical encoded validation
+input are necessarily published in their on-chain transactions but are not
+copied into the evidence artifact.
+
 Official references:
 
 - <https://solana.com/docs/tools/surfpool/toolchain/cli>

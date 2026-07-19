@@ -9,6 +9,7 @@
   "scripts": {
     "build": "pnpm -r build",
     "check": "pnpm -r check && pnpm surfpool:typecheck && pnpm scripts:typecheck",
+    "devnet:pooled-proof": "NODE_OPTIONS=--conditions=react-server tsx scripts/devnet-pooled-proof.ts",
     "devnet:smoke": "NODE_OPTIONS=--conditions=react-server tsx scripts/devnet-smoke.ts",
     "dev": "pnpm --filter @veil/web dev",
     "format": "prettier --write .",
