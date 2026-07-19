@@ -15,19 +15,20 @@ unchecked.
       [transaction `5jME2f...4nFSE`](https://explorer.solana.com/tx/5jME2fCnGbUsafdfDsMHj1tjVb2k7t4P6B2VHmiMvgSREVrQ8GKaEqACmPfCQBzwb8GrtjWWjge7eccX3Yg4nFSE?cluster=devnet).
 - [x] A real allowlisted TxLINE proof completed the Veil → official TxLINE CPI
       path in
-      [transaction `5p4QKAm...2SBYbq`](https://explorer.solana.com/tx/5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq?cluster=devnet).
+      [hosted transaction `4QUso4mi...6iE1JRYX`](https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet).
 - [x] The real proof fits all limits: 13 proof nodes, 573 raw input bytes, 885
       serialized transaction bytes, and 219455 compute units.
-- [ ] `TODO_PUBLIC_APP_URL` works in a clean signed-out browser without a
+- [x] [veil-txline.vercel.app](https://veil-txline.vercel.app) works in a clean signed-out browser without a
       wallet, account, fee, purchase, token, subscription, or credential.
-- [ ] `https://github.com/marcelofeitoza/veil-txline` is public and corresponds to
-      `TODO_GIT_COMMIT_SHA`.
-- [ ] `TODO_DEMO_VIDEO_URL` is public, plays signed out, is at most five
+- [x] `https://github.com/marcelofeitoza/veil-txline` is public.
+- [ ] The final submission revision is pushed, passes CI, and is pinned by tag
+      `world-cup-submission`.
+- [ ] The final narrated video URL is public, plays signed out, is at most five
       minutes, and shows the working app plus real TxLINE devnet evidence.
-- [ ] Every `TODO_...` in `docs/submission/` has been replaced or deliberately
-      removed.
-- [ ] The human participant/team is eligible, registered through Superteam,
-      and has no more than three members.
+- [x] Placeholder tokens in `docs/submission/` have been replaced with public
+      values or explicit pending user actions.
+- [ ] The eligible natural-person participant/team is registered through
+      Superteam and has no more than three members.
 
 ## Official judging criteria
 
@@ -58,7 +59,10 @@ unchecked.
       remained sealed.
 - [x] Losing-ticket/no-reveal refund was smoke-tested separately without
       publishing the ticket opening.
-- [ ] The complete flow is repeated successfully on the final public host.
+- [x] The complete flow was repeated successfully on public hosted build
+      `7b325f6636ce`.
+- [ ] The final deployed revision passes signed-out configuration, header, and
+      clean-browser acceptance checks.
 - [ ] Video clearly shows how TxLINE powers the backend and settlement.
 
 ### User Experience and Use Case
@@ -72,15 +76,16 @@ unchecked.
       participation are public.
 - [x] Proof-bound data and API-selection metadata appear in separate receipt
       sections.
-- [ ] Fresh desktop browser flow completes without console or UI errors.
+- [x] Fresh desktop browser flow completes without console or UI errors.
 - [ ] Fresh mobile viewport has readable controls, countdowns, receipts, and no
       horizontal overflow.
 - [ ] Judge funding survives expected concurrent use without draining the
       protected authority reserve.
 - [x] Vercel WAF limits `POST /api/demo/session` to three requests per IP per
-      ten minutes; the application reserve remains the hard budget floor.
+      ten minutes. The reserve is a non-atomic per-request preflight threshold,
+      not a distributed budget cap.
 - [ ] A devnet-authority balance/spend alert is monitored during judging.
-- [ ] Historical replay limitation is visible and stated in narration.
+- [x] Historical replay limitation is visible and stated in the narration script.
 
 ### Code Quality and Logic
 
@@ -111,15 +116,17 @@ unchecked.
   pnpm surfpool:e2e
   ```
 
-- [ ] Maintainer checkout with the ignored fixed-address program keypair passes
+- [x] Maintainer checkout with the ignored fixed-address program keypair passes
       `pnpm verify`.
-- [ ] CI is green on `TODO_GIT_COMMIT_SHA`.
+- [x] CI is green on hosted build `7b325f6636ce` at
+      [run 29669312168](https://github.com/marcelofeitoza/veil-txline/actions/runs/29669312168).
+- [ ] CI is green on the final tagged submission revision.
 
 ## Official submission requirements
 
 ### Demo video — absolute requirement
 
-- [ ] Runtime is at most `05:00`; target is `04:40`.
+- [ ] Runtime is at most `05:00`; target is approximately `03:20`.
 - [ ] Opens with the problem and the working hosted application.
 - [ ] Shows **SOLANA DEVNET · TXLINE**, not the local stub badge.
 - [ ] Shows no-wallet session creation, commit, resolve, receipt, winning
@@ -136,28 +143,31 @@ unchecked.
 
 ### Public repository
 
-- [ ] Repository is an independent Git root with an intentional public history.
-- [ ] `pnpm isolation` passes and no path/import/symlink escapes this root.
-- [ ] README links architecture, ABI, security, development, deployment,
+- [x] Repository is an independent Git root with an intentional public history.
+- [x] `pnpm isolation` passes and no path/import/symlink escapes this root.
+- [x] README links architecture, ABI, security, development, deployment,
       judge-testing, demo, feedback, and submission docs.
-- [ ] Public repository contains no `.env`, keypair, JWT, API token, proof
+- [x] Public repository contains no `.env`, keypair, JWT, API token, proof
       response, private RPC credential, licensed raw sports data, or build
       artifact with secrets.
-- [ ] Dependencies and vendored public interfaces have attribution and
+- [x] Dependencies and vendored public interfaces have attribution and
       compatible licenses.
-- [ ] Repository URL and exact commit SHA are copied into the submission.
+- [x] The public repository URL is recorded in the official form copy.
+- [ ] The final tag and commit are pinned in the technical documentation after
+      release. The official form itself requests only the repository URL.
 
 ### Application access
 
 - [ ] Hosted website or functional devnet endpoint remains available throughout
       judging.
-- [ ] Judges incur no fee or charge and need no wallet/account/purchase.
+- [x] Signed-out hosted acceptance required no fee, charge, wallet, account, or
+      purchase.
 - [ ] `/api/config` reports `solana-devnet`, the declared Veil program, and the
       submitted build SHA.
 - [ ] Demo authority has sufficient disposable devnet SOL, a protected reserve,
       rate controls, and alerts.
 - [ ] All Explorer links explicitly target devnet and open signed out.
-- [ ] `TODO_JUDGE_SUPPORT_CONTACT` is monitored during judging.
+- [ ] [GitHub Issues](https://github.com/marcelofeitoza/veil-txline/issues) is monitored during judging.
 
 ### Brief technical documentation
 
@@ -189,8 +199,8 @@ unchecked.
 
 ## Eligibility, law, IP, and data
 
-- [ ] An eligible real person, team, or company owns the entry, and a registered
-      human submitter files it through Superteam.
+- [ ] An eligible natural-person participant or team owns the entry, and a
+      registered human submitter files it through Superteam.
 - [ ] Every team member is at least 18, legally eligible, and listed; the team
       contains at most three people.
 - [ ] Work is original to this hackathon; public pre-existing dependencies are
@@ -205,9 +215,10 @@ unchecked.
 - [ ] Applicable gambling, gaming, financial, consumer-protection, securities,
       sanctions, and local laws have been reviewed for the participant and
       deployment jurisdictions.
-- [ ] Raw TxLINE data/proofs are not redistributed, published, sublicensed, or
-      committed to Git; the demo shows only the minimum derived receipt fields
-      needed to explain the integration.
+- [ ] Raw TxLINE API JSON and licensed off-chain payloads are not redistributed,
+      published, sublicensed, or committed to Git. Protocol-required canonical
+      validation input remains public in Solana transactions; the demo shows
+      only the derived receipt fields needed to explain the integration.
 - [ ] A post-event plan disables TxLINE access when the hackathon license ends,
       unless a separate written license is obtained.
 - [ ] The team has reviewed the
@@ -218,34 +229,34 @@ unchecked.
 
 Replace this entire table with final public values before submission.
 
-| Evidence                          | Final value                                                                                                                                                    |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hosted app                        | `TODO_PUBLIC_APP_URL`                                                                                                                                          |
-| Public repository                 | [github.com/marcelofeitoza/veil-txline](https://github.com/marcelofeitoza/veil-txline)                                                                         |
-| Submitted commit                  | `TODO_GIT_COMMIT_SHA`                                                                                                                                          |
-| Demo video                        | `TODO_DEMO_VIDEO_URL`                                                                                                                                          |
-| Veil program Explorer page        | [Devnet program](https://explorer.solana.com/address/2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ?cluster=devnet)                                              |
-| Veil deployment transaction       | [`5jME2f...4nFSE`](https://explorer.solana.com/tx/5jME2fCnGbUsafdfDsMHj1tjVb2k7t4P6B2VHmiMvgSREVrQ8GKaEqACmPfCQBzwb8GrtjWWjge7eccX3Yg4nFSE?cluster=devnet)     |
-| Deployment slot                   | [`477254495`](https://explorer.solana.com/block/477254495?cluster=devnet)                                                                                      |
-| ProgramData                       | [`Bc7Tt9...qLAeo`](https://explorer.solana.com/address/Bc7Tt9KquYwHjv11Z6B2E4r3zFs4y7imSDyLFTjqLAeo?cluster=devnet)                                            |
-| Deployed bytecode SHA-256         | `6363f2d040e7f5e6b4e2b489667ba506342f15cc24407670f20b6a13f7705aba`                                                                                             |
-| Real TxLINE resolve               | [`5p4QKAm...2SBYbq`](https://explorer.solana.com/tx/5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq?cluster=devnet)   |
-| Resolve slot                      | [`477258047`](https://explorer.solana.com/block/477258047?cluster=devnet)                                                                                      |
-| Verified fixture / score          | `18222446` / `3–1`                                                                                                                                             |
-| Resolve bytes / CU                | `885` / `219455`                                                                                                                                               |
-| Veil binary SHA-256               | `6363f2d040e7f5e6b4e2b489667ba506342f15cc24407670f20b6a13f7705aba`                                                                                             |
-| TxLINE binary SHA-256             | `a645f9d61fc06e743a5bbcb0ebac0a6d7fdd7387dae67f413ab9b769950a3562`                                                                                             |
-| Winning reveal                    | [`2i8hHxbM...HXQAsTC`](https://explorer.solana.com/tx/2i8hHxbM9hM1uCipSFZ6psE95zNm4UY4MuLQXXfoNLniitNnLeXXqhB2dTVAAwSaSCK13RF16YK4UxneYHXQAsTC?cluster=devnet) |
-| Finalization                      | [`4WGKHbwK...w9E5GC`](https://explorer.solana.com/tx/4WGKHbwK6QsFaZSAY2MtBkkEQnLKKJpFrDAhwnrFe8rvDfZfExyHZj1to3gzdzw9AKJcWgs7HszW13moL2w9E5GC?cluster=devnet)  |
-| Claim                             | [`4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet)  |
-| TxLINE daily root                 | [`FtnZq4...192HdH`](https://explorer.solana.com/address/FtnZq4V8mp56GUNEGGXfL1MuyT81cvoz59yeKn192HdH?cluster=devnet)                                           |
-| CI run                            | `TODO_CI_RUN_URL`                                                                                                                                              |
-| Judge support                     | `TODO_JUDGE_SUPPORT_CONTACT`                                                                                                                                   |
-| Superteam submission confirmation | `TODO_SUBMISSION_CONFIRMATION_URL_OR_ID`                                                                                                                       |
+| Evidence                          | Final value                                                                                                                                                     |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hosted app                        | [veil-txline.vercel.app](https://veil-txline.vercel.app)                                                                                                        |
+| Public repository                 | [github.com/marcelofeitoza/veil-txline](https://github.com/marcelofeitoza/veil-txline)                                                                          |
+| Submitted commit                  | Release tag `world-cup-submission`, created after the public video URL is committed                                                                             |
+| Demo video                        | Pending final narrated public YouTube/Loom URL                                                                                                                  |
+| Veil program Explorer page        | [Devnet program](https://explorer.solana.com/address/2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ?cluster=devnet)                                               |
+| Veil deployment transaction       | [`5jME2f...4nFSE`](https://explorer.solana.com/tx/5jME2fCnGbUsafdfDsMHj1tjVb2k7t4P6B2VHmiMvgSREVrQ8GKaEqACmPfCQBzwb8GrtjWWjge7eccX3Yg4nFSE?cluster=devnet)      |
+| Deployment slot                   | [`477254495`](https://explorer.solana.com/block/477254495?cluster=devnet)                                                                                       |
+| ProgramData                       | [`Bc7Tt9...qLAeo`](https://explorer.solana.com/address/Bc7Tt9KquYwHjv11Z6B2E4r3zFs4y7imSDyLFTjqLAeo?cluster=devnet)                                             |
+| Deployed bytecode SHA-256         | `6363f2d040e7f5e6b4e2b489667ba506342f15cc24407670f20b6a13f7705aba`                                                                                              |
+| Real TxLINE resolve               | [`4QUso4mi...6iE1JRYX`](https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet) |
+| Resolve slot                      | [`477276201`](https://explorer.solana.com/block/477276201?cluster=devnet)                                                                                       |
+| Verified fixture / score          | `18222446` / `3–1`                                                                                                                                              |
+| Resolve bytes / CU                | `885` / `219455`                                                                                                                                                |
+| Veil binary SHA-256               | `6363f2d040e7f5e6b4e2b489667ba506342f15cc24407670f20b6a13f7705aba`                                                                                              |
+| TxLINE binary SHA-256             | `a645f9d61fc06e743a5bbcb0ebac0a6d7fdd7387dae67f413ab9b769950a3562`                                                                                              |
+| Winning reveal                    | [`69MtSM85...Vw6pGLBh`](https://explorer.solana.com/tx/69MtSM85RU1tzVbt1ZUx1cG6bHrUtWsuhazLAW9BBqcQ16qqTF99rWkySYs1iEJ3trg3QodcM1oyfTcVw6pGLBh?cluster=devnet)  |
+| Finalization                      | [`2MJax8J2...6bsU3feK`](https://explorer.solana.com/tx/2MJax8J2gtnip83EZDm2FGVAsjegYP2eVz4KB8KQPKwu6MvQwnNtFFa7RHZxK9gsU3hnRqDsVhZzQ4pz6bsU3feK?cluster=devnet) |
+| Claim                             | [`tYeEjKgB...N8XVtHqx`](https://explorer.solana.com/tx/tYeEjKgBkB8jcNVtkt7SW2PBMrHPnxmswFLM6EtRrzQkSUvNoyJJEDHFGi1sVFHqPCPqxBNe5Ji27bqN8XVtHqx?cluster=devnet)  |
+| TxLINE daily root                 | [`FtnZq4...192HdH`](https://explorer.solana.com/address/FtnZq4V8mp56GUNEGGXfL1MuyT81cvoz59yeKn192HdH?cluster=devnet)                                            |
+| CI run                            | [run 29669312168](https://github.com/marcelofeitoza/veil-txline/actions/runs/29669312168)                                                                       |
+| Judge support                     | [GitHub Issues](https://github.com/marcelofeitoza/veil-txline/issues)                                                                                           |
+| Superteam submission confirmation | Pending user review, terms acceptance, and final submission                                                                                                     |
 
 ## Last 30 minutes
 
-- [ ] Search the repository for `TODO_` and resolve every result in public
+- [ ] Search the repository for unresolved placeholders and resolve every result in public
       submission material.
 - [ ] Open every final link in a clean signed-out browser.
 - [ ] Run one fresh winning judge flow and retain signatures/screenshots.

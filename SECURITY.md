@@ -63,10 +63,12 @@ back up the browser's non-extractable signing key.
 - Keep Surfpool RPC/TxLINE endpoints on loopback. The devnet profile requires an
   HTTPS RPC, verifies the devnet genesis hash, and sends TxLINE credentials only
   to the allowlisted development API host.
-- The in-process session queue and rate counters do not coordinate across
-  serverless instances. Use a distributed rate limit or single-writer funding
-  budget, keep only disposable test SOL in the hot key, and configure alerts
-  before making the endpoint public.
+- The in-process session queue, rate counters, and reserve preflight do not
+  coordinate atomically across serverless instances. The time-limited public
+  devnet demo therefore uses a platform IP rate limit and only disposable test
+  SOL, and documents the accepted concurrency risk. Any longer-lived or
+  higher-value deployment requires an atomic distributed funding budget and
+  balance/spend alerts before exposure.
 - Keep proof responses and licensed sports data out of Git. Committed vectors
   are entirely synthetic.
 - Rotate any credential that appears in a client bundle, log, issue, video, or

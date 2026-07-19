@@ -540,7 +540,7 @@ export function VeilExperience({ config }: Readonly<{ config: PublicConfig }>) {
         <p className="hero-copy">
           {isSurfpool
             ? "Veil seals a binary World Cup pick, exercises the complete settlement flow against a synthetic local ABI fixture, and keeps a losing choice unopened forever."
-            : "Veil seals a binary World Cup pick before kickoff, lets TxLINE prove the final score, and keeps a losing choice unopened forever."}
+            : "Veil seals a binary World Cup pick before settlement, lets TxLINE prove the final score, and keeps a losing choice unopened forever."}
         </p>
         <div className="hero-metrics">
           <div>

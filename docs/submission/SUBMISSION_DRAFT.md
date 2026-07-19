@@ -4,30 +4,104 @@ Track: **Prediction Markets and Settlement**<br>
 Sponsor: **TxODDS / TxLINE**<br>
 Submission deadline: **July 19, 2026 at 23:59 UTC**
 
-The real-devnet gate is complete and linked below. This document is copy-ready
-only after every remaining `TODO_...` value is replaced and the public host,
-demo video, submitted revision, and final release checks are verified. The
-deterministic local Surfpool flow alone is not evidence that the upstream
-TxLINE program accepted a real proof.
+The real-devnet, pooled-payout, public-host, and hosted-build CI gates are
+complete and linked below. The final narrated public video URL is the only
+missing required custom form field. The final source tag and its CI run, track
+selection, eligibility and terms acceptance, and submission itself remain
+pending. The deterministic local Surfpool flow alone is not evidence that the
+upstream TxLINE program accepted a real proof.
 
 ## Submission fields
 
-| Field                                 | Draft value                                                                                                                                                   |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Project                               | Veil                                                                                                                                                          |
-| One-line pitch                        | A Solana prediction pool that keeps each pick sealed until TxLINE proves the final score, while a losing opening can remain private forever.                  |
-| Track                                 | Prediction Markets and Settlement                                                                                                                             |
-| Public app                            | `TODO_PUBLIC_APP_URL`                                                                                                                                         |
-| Public repository                     | [github.com/marcelofeitoza/veil-txline](https://github.com/marcelofeitoza/veil-txline)                                                                        |
-| Demo video, no more than five minutes | `TODO_DEMO_VIDEO_URL`                                                                                                                                         |
-| Human team lead                       | `TODO_TEAM_LEAD_NAME`                                                                                                                                         |
-| Team members, maximum three total     | `TODO_TEAM_MEMBER_NAMES`                                                                                                                                      |
-| Contact                               | `TODO_CONTACT`                                                                                                                                                |
-| Deployed Veil program                 | [`2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ`](https://explorer.solana.com/address/2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ?cluster=devnet)             |
-| Deployment transaction                | [`5jME2f...4nFSE`](https://explorer.solana.com/tx/5jME2fCnGbUsafdfDsMHj1tjVb2k7t4P6B2VHmiMvgSREVrQ8GKaEqACmPfCQBzwb8GrtjWWjge7eccX3Yg4nFSE?cluster=devnet)    |
-| Real TxLINE resolution                | [`5p4QKAm...2SBYbq`](https://explorer.solana.com/tx/5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq?cluster=devnet)  |
-| Successful claim                      | [`4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet) |
-| Submitted source revision             | `TODO_GIT_COMMIT_SHA`                                                                                                                                         |
+| Field                                 | Draft value                                                                                                                                                     |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project                               | Veil                                                                                                                                                            |
+| One-line pitch                        | A Solana prediction pool that keeps each pick sealed until TxLINE proves the final score, while a losing opening can remain private forever.                    |
+| Track                                 | Prediction Markets and Settlement                                                                                                                               |
+| Public app                            | [veil-txline.vercel.app](https://veil-txline.vercel.app)                                                                                                        |
+| Public repository                     | [github.com/marcelofeitoza/veil-txline](https://github.com/marcelofeitoza/veil-txline)                                                                          |
+| Demo video, no more than five minutes | Pending final narrated public YouTube/Loom URL; the verified 1080p source capture is complete.                                                                  |
+| Deployed Veil program                 | [`2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ`](https://explorer.solana.com/address/2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ?cluster=devnet)               |
+| Deployment transaction                | [`5jME2f...4nFSE`](https://explorer.solana.com/tx/5jME2fCnGbUsafdfDsMHj1tjVb2k7t4P6B2VHmiMvgSREVrQ8GKaEqACmPfCQBzwb8GrtjWWjge7eccX3Yg4nFSE?cluster=devnet)      |
+| Hosted TxLINE resolution              | [`4QUso4mi...6iE1JRYX`](https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet) |
+| Hosted successful claim               | [`tYeEjKgB...N8XVtHqx`](https://explorer.solana.com/tx/tYeEjKgBkB8jcNVtkt7SW2PBMrHPnxmswFLM6EtRrzQkSUvNoyJJEDHFGi1sVFHqPCPqxBNe5Ji27bqN8XVtHqx?cluster=devnet)  |
+| Hosted-build CI                       | [main run 29669312168](https://github.com/marcelofeitoza/veil-txline/actions/runs/29669312168)                                                                  |
+| Submitted source revision             | Release tag `world-cup-submission`, created after the public video URL is committed.                                                                            |
+
+## Paste-ready Superteam form copy
+
+### Project Title
+
+```text
+Veil
+```
+
+### Briefly explain your Project
+
+```text
+Veil is a Solana devnet prediction pool that keeps a player's pick out of
+on-chain account state while committed. The browser creates a non-extractable
+local signer and commits only a domain-separated SHA-256 digest. After the
+commit window, the server fetches an allowlisted TxLINE score proof; Veil's new
+Anchor-free Pinocchio program CPIs into the official TxLINE program's
+validate_stat_v2 instruction, requires its exact successful return, and derives
+the winner on-chain from the two final-score leaves. Winners reveal and claim an equal share;
+losing tickets may remain unopened, while zero-winner pools refund fixed stakes.
+
+The public historical-replay demo needs no wallet, account, purchase, token,
+credential, or paid service. Real devnet evidence includes a complete browser
+lifecycle and a two-participant pool with opposite sealed picks: one revealed
+winner claimed both 0.01 SOL test stakes, while the losing Position kept its
+outcome and recipient unset. This is devnet-only, unaudited selective
+disclosure—not wallet anonymity, live pre-event secrecy, or real-value wagering.
+```
+
+### Live and working MVP
+
+```text
+https://veil-txline.vercel.app
+```
+
+### Live demo video
+
+Add the final public YouTube/Loom URL after the narrated export passes the
+signed-out and sub-five-minute checks.
+
+### Public repository
+
+```text
+https://github.com/marcelofeitoza/veil-txline
+```
+
+### TxLINE experience and friction
+
+```text
+TxLINE's daily-score-root PDA and validate_stat_v2 were a strong composable
+boundary: they let our Pinocchio program bind two final-score leaves and derive
+the market result itself. The public devnet IDL and examples made a raw
+non-Anchor CPI practical. Our finalized resolve used the official TxLINE devnet
+program and fit comfortably: 13 proof nodes, a 573-byte validation input, an
+885-byte transaction, and 219,455 CU.
+
+The main friction was semantic and operational clarity. V2 does not carry REST
+seq, action, or statusId, so documentation should explicitly separate
+proof-bound fields from API-selection metadata. Guest activation returned the
+token as plain text rather than the expected JSON shape. We would also value a
+minimal raw CPI example covering account order, Borsh layout, and the exact
+return-data check; explicit timestamp units and hash encodings; proof-depth and
+packet-size guidance; a devnet deployment/IDL compatibility manifest; and a
+small licensed deterministic replay fixture for CI.
+```
+
+### Optional technical documentation
+
+After the release tag is created:
+
+```text
+https://github.com/marcelofeitoza/veil-txline/blob/world-cup-submission/docs/submission/SUBMISSION_DRAFT.md
+```
+
+Leave the optional X/post field blank unless a real public post is published.
 
 ## Verified devnet deployment
 
@@ -48,8 +122,8 @@ evidence.
 
 | Evidence                                                   | Verified value                                                                                                                                                                                                                       |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Resolve transaction                                        | [`5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq`](https://explorer.solana.com/tx/5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq?cluster=devnet) |
-| Confirmation slot                                          | [`477258047`](https://explorer.solana.com/block/477258047?cluster=devnet)                                                                                                                                                            |
+| Resolve transaction                                        | [`4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX`](https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet) |
+| Confirmation slot                                          | [`477276201`](https://explorer.solana.com/block/477276201?cluster=devnet)                                                                                                                                                            |
 | Fixture / final score                                      | `18222446` / participant 1 `3`, participant 2 `1`                                                                                                                                                                                    |
 | Proof timestamp                                            | `1783828222499` ms                                                                                                                                                                                                                   |
 | Validated daily root                                       | [`FtnZq4V8mp56GUNEGGXfL1MuyT81cvoz59yeKn192HdH`](https://explorer.solana.com/address/FtnZq4V8mp56GUNEGGXfL1MuyT81cvoz59yeKn192HdH?cluster=devnet)                                                                                    |
@@ -71,8 +145,9 @@ winning reveal, finalization, and claim on devnet; its finalized signatures and
 the unopened-ticket refund path are recorded in
 [`DEVNET_EVIDENCE.md`](DEVNET_EVIDENCE.md). A second guarded run proved the
 actual pooled economics with two distinct funders: the only revealed winner
-claimed both fixed stakes while the losing Position remained sealed. Public
-hosting remains a separate release requirement.
+claimed both fixed stakes while the losing Position remained sealed. The public
+hosted acceptance flow and its transaction links are now recorded in that
+evidence file.
 
 ## Short description
 
@@ -95,6 +170,15 @@ service. The server derives one deterministic historical-replay market per
 browser identity and funds it with test SOL only when its balance is exactly
 zero. The interface exposes the privacy boundary, on-chain state, settlement
 receipt, and Explorer links in one guided flow.
+
+## Human ownership and AI assistance
+
+The entrant is the human owner, project decision-maker, repository owner,
+credential holder, deployment operator, and submitter. AI coding assistants
+were used transparently for implementation, review, testing, research, and
+documentation. They do not own the entry, accounts, or keys; all authenticated
+operations were authorized by the human entrant. Only the entrant can accept
+the hackathon terms and make the final submission decision.
 
 ## Problem and use case
 
@@ -145,8 +229,8 @@ on-chain-proven facts.
 - Daily root: `FtnZq4V8mp56GUNEGGXfL1MuyT81cvoz59yeKn192HdH`
 - Proof shape: `13` nodes and `573` validation-input bytes
 - Complete transaction: `885` bytes and `219455` confirmed CU
-- Confirmation: slot `477258047`, signature
-  `5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq`
+- Hosted confirmation: slot `477276201`, signature
+  `4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX`
 - Shared-pool proof:
   [two independently funded Positions](https://explorer.solana.com/address/EqT9xUgd792wcYGQR5EbFbrMUt8RM2GzcgxYCru9ieo6?cluster=devnet),
   one revealed winner, a `20000000`-lamport payout from two `10000000`
@@ -196,11 +280,11 @@ pre-event secrecy.
 
 ## Official judging-criteria alignment
 
-| Criterion                                                                                 | Evidence in Veil                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Submission proof still required                                                                                                      |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Core Functionality — smooth operation with live or simulated TxLINE data                  | The exact release bytecode completed a same-market browser lifecycle through real TxLINE resolution, winning reveal, finalization, and claim. The `885`-byte resolve for fixture `18222446`, score `3–1`, is [`4ni9mmA9...yjQs6i`](https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet); the claim is [`4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet). | Show the coherent lifecycle in the video and repeat it on the final public host.                                                     |
-| User Experience & Use Case — intuitive and compelling for soccer fans or analytical users | One guided primary action, no wallet extension, locally sealed ticket, countdowns, proof receipt, privacy disclosure, and Explorer links support a fan prediction-pool replay.                                                                                                                                                                                                                                                                                                                                                                          | Publish `TODO_PUBLIC_APP_URL`; complete the flow in a clean signed-out browser; record the successful path.                          |
-| Code Quality & Logic — clean, documented, deterministic resolution and validation         | Canonical ABI, strict codecs, deterministic score rule, bounded CPI input, explicit return-data verification, security model, and failure-path tests.                                                                                                                                                                                                                                                                                                                                                                                                   | Pin [the public repository](https://github.com/marcelofeitoza/veil-txline) at `TODO_GIT_COMMIT_SHA` and run the final release suite. |
+| Criterion                                                                                 | Evidence in Veil                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Submission proof still required                                                    |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Core Functionality — smooth operation with live or simulated TxLINE data                  | The public build completed a same-Market browser lifecycle through real TxLINE resolution, winning reveal, finalization, and claim. The `885`-byte resolve for fixture `18222446`, score `3–1`, is [`4QUso4mi...6iE1JRYX`](https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet); the claim is [`tYeEjKgB...N8XVtHqx`](https://explorer.solana.com/tx/tYeEjKgBkB8jcNVtkt7SW2PBMrHPnxmswFLM6EtRrzQkSUvNoyJJEDHFGi1sVFHqPCPqxBNe5Ji27bqN8XVtHqx?cluster=devnet). | Add the narrated public video URL.                                                 |
+| User Experience & Use Case — intuitive and compelling for soccer fans or analytical users | One guided primary action, no wallet extension, locally sealed ticket, countdowns, proof receipt, privacy disclosure, and Explorer links support a fan prediction-pool replay. The signed-out app and coherent hosted flow are verified.                                                                                                                                                                                                                                                                                                         | Add the narrated public video URL.                                                 |
+| Code Quality & Logic — clean, documented, deterministic resolution and validation         | Canonical ABI, strict codecs, deterministic score rule, bounded CPI input, explicit return-data verification, security model, failure-path tests, a public repository, and green hosted-build CI.                                                                                                                                                                                                                                                                                                                                                | Create and verify the `world-cup-submission` tag after the video URL is committed. |
 
 ## TxLINE integration feedback
 
@@ -228,8 +312,10 @@ No TxODDS issue has been filed yet.
   wagering.
 - The local Surfpool TxLINE program is a parser/ABI double, not a Merkle proof
   verifier and never devnet evidence.
-- Hosted funding controls still require a distributed rate/budget limiter and
-  spend alerts before public launch.
+- The public host has an IP-based Vercel WAF fixed-window limit and a protected
+  authority reserve preflight. That check is not atomic across instances; the
+  disposable authority balance, not the reserve threshold, caps aggregate
+  devnet exposure. This is not a production faucet.
 
 ## Official references
 

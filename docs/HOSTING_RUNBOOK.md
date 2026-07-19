@@ -1,7 +1,7 @@
 # Hosted Judge Runbook
 
 Target: a public Vercel-hosted Next.js judge experience on Solana devnet. This
-runbook does not authorize a deployment and does not contain usable secrets.
+runbook records the deployed configuration and does not contain usable secrets.
 
 ## Readiness status
 
@@ -26,14 +26,17 @@ runtime that configuration reports `surfpool-local`, a loopback RPC, build
 `local`, and `demo.enabled = false`. A green build is therefore not a hosting
 acceptance test.
 
-The real TxLINE devnet CPI gate is complete in
-[transaction `5p4QKAm...2SBYbq`](https://explorer.solana.com/tx/5p4QKAm9k5vqLGuDZymLYWQQvnijDZTUkydKRQjYbZNkcDKgtqLMx1EnGVwDRNKAq4MRWSyVewJozPPR4P2SBYbq?cluster=devnet).
-A local browser has also completed finalized winning-claim and unopened-ticket
-refund paths against devnet, recorded in
-[`submission/DEVNET_EVIDENCE.md`](submission/DEVNET_EVIDENCE.md). The app is
-still not submission-ready until public funding controls are in place and that
-lifecycle is repeated from the public deployment. Do not substitute the local
-ABI stub or the local browser origin for hosted acceptance.
+The public production alias is
+[veil-txline.vercel.app](https://veil-txline.vercel.app). Build
+`7b325f6636ce` passed main CI, signed-out configuration/header checks, and a
+complete finalized winning lifecycle through the real TxLINE devnet program.
+The coherent hosted run and the separate pooled/refund evidence are recorded in
+[`submission/DEVNET_EVIDENCE.md`](submission/DEVNET_EVIDENCE.md). A Vercel WAF
+rule limits `POST /api/demo/session` to three requests per IP per ten minutes;
+the disposable authority balance caps total devnet funding exposure. The
+configured reserve is a non-atomic per-request preflight threshold, not a
+distributed budget. Do not substitute the local ABI stub or a local browser
+origin for this evidence.
 
 ## Vercel project settings
 
@@ -48,7 +51,7 @@ Import the standalone public repository as one Vercel project and use:
 | Install Command                             | Automatic pnpm workspace install from the repository lockfile                     |
 | Build Command                               | `pnpm build` from `apps/web`                                                      |
 | Output Directory                            | Automatic Next.js output; do not override                                         |
-| Production Branch                           | The branch containing `TODO_GIT_COMMIT_SHA`                                       |
+| Production Branch                           | `main`; final submission pinned by tag `world-cup-submission`                     |
 | System environment variables                | Enabled so `VERCEL_GIT_COMMIT_SHA` appears in `/api/config` as the build revision |
 | Deployment Protection                       | Public production URL; a judge must not need a Vercel login or bypass token       |
 
@@ -110,7 +113,7 @@ VEIL_DEMO_AUTHORITY_RESERVE_LAMPORTS=100000000
 VEIL_DEMO_TRANSACTION_FEE_ALLOWANCE_LAMPORTS=20000
 VEIL_COMMIT_WINDOW_SECONDS=90
 VEIL_RESOLUTION_WINDOW_SECONDS=600
-VEIL_REVEAL_DURATION_SECONDS=15
+VEIL_REVEAL_DURATION_SECONDS=30
 VEIL_SETTLEMENT_DURATION_SECONDS=120
 ```
 
@@ -120,9 +123,9 @@ share one atomic transaction. An existing matching session reloads without
 another transfer. These controls limit duplicate funding but do not make the
 in-memory per-IP/global counters distributed across serverless instances.
 
-## Public-funding gate
+## Production-grade public-funding gate
 
-Before removing deployment protection:
+For any longer-lived or higher-value public deployment:
 
 1. Keep only a disposable judge budget in the demo authority.
 2. Fund the authority enough for the intended sessions, Market/Vault rent,
@@ -189,8 +192,8 @@ After deployment, first inspect the public configuration without starting a
 funded session:
 
 ```sh
-curl -fsS https://TODO_PUBLIC_APP_HOST/api/config
-curl -fsSI https://TODO_PUBLIC_APP_HOST/
+curl -fsS https://veil-txline.vercel.app/api/config
+curl -fsSI https://veil-txline.vercel.app/
 ```
 
 `/api/config` must report all of the following:
@@ -224,12 +227,13 @@ Then use a clean signed-out browser with no wallet extension:
 6. Check browser responses, function logs, and built public assets for secrets
    or raw licensed proof data.
 
-Do not publish the URL in the submission until all six checks pass.
+All six checks passed on July 18, 2026 BRT (July 19 UTC) for build
+`7b325f6636ce`. Repeat them after any production deployment and update the
+pinned release tag if code or configuration changes.
 
-## Exact external handoff for a public URL
+## Hosted-build handoff
 
-The person controlling the repository and hosting account must provide or
-perform all of the following:
+The repository and hosting owner completed the following:
 
 - publish the standalone repository and identify the exact release commit;
 - create/import the Vercel project with `apps/web` as Root Directory and shared
@@ -238,17 +242,23 @@ perform all of the following:
   configuration in **Production only**;
 - fund the disposable demo authority with devnet SOL while preserving the
   configured reserve;
-- configure the shared rate/budget control and spend alerts;
+- configure the host-level fixed-window WAF rule and protected authority
+  reserve;
 - disable judge-facing deployment protection;
 - create the production deployment and return its immutable deployment URL,
   production alias, and Vercel deployment ID;
 - run the `/api/config`, headers, clean-browser, and hosted lifecycle checks
   above, retaining the verified real TxLINE resolution evidence; and
-- replace `TODO_PUBLIC_APP_URL` and associated transaction placeholders in the
-  submission package.
+- replace the public-app and hosted-transaction placeholders in the submission
+  package.
 
 No judge should be asked to create a Vercel account, Solana wallet, TxLINE
 account, or paid subscription.
+
+A shared distributed session budget and automated spend alerts are not present
+on this Hobby deployment. The WAF is regional/IP-based, so distributed callers
+can overshoot the configured reserve threshold. Total loss remains capped by
+the disposable devnet balance, which must never contain real-value funds.
 
 ## Rotation and shutdown
 

@@ -9,7 +9,8 @@ The implemented build includes a Pinocchio program, a hand-written TypeScript
 client, a server-only TxLINE resolver, a Next.js judge experience, stateful SBF
 tests, and an offline Surfpool demo. The offline demo is the default development
 path. Real TxLINE compatibility and complete browser-driven claim/refund paths
-are confirmed on Solana devnet; public hosting remains a release gate.
+are confirmed on Solana devnet. The signed-out judge build is live at
+[veil-txline.vercel.app](https://veil-txline.vercel.app).
 
 ## Standalone project boundary
 
@@ -162,9 +163,11 @@ Position whose recipient and outcome remained unset. The complete finalized
 signatures and account states are in
 [docs/submission/DEVNET_EVIDENCE.md](docs/submission/DEVNET_EVIDENCE.md).
 
-These are local-browser tests against public devnet, not a claim that the app is
-publicly hosted. Local green tests remain synthetic lifecycle evidence and must
-still be labelled as such.
+The public Vercel build has also completed a finalized same-market winning flow
+from a clean browser. The hosted Market, Position, and five transaction links
+are recorded separately from the local and pooled proofs in
+[docs/submission/DEVNET_EVIDENCE.md](docs/submission/DEVNET_EVIDENCE.md).
+Surfpool results remain synthetic lifecycle evidence and are labelled as such.
 
 ## Transaction-size boundary
 
@@ -260,9 +263,13 @@ request. The server derives exactly one deterministic market per recipient;
 changing the UUID cannot create a second market. It funds the recipient only
 while its balance is exactly zero, while an idempotent reload of the matching
 market adds no funding. Hosted devnet mode requires a same-origin request and
-applies conservative per-IP/global limits; production hosting must add a
-distributed budget/rate-limit control because in-memory counters are
-instance-local.
+applies conservative per-IP/global limits. Because in-memory counters are
+instance-local, the public
+judge deployment adds a Vercel WAF fixed-window limit of three session requests
+per IP per ten minutes. The disposable authority balance caps total devnet
+loss; the configured reserve is only a per-request preflight threshold and is
+not atomic across instances. Distributed callers remain an explicit operational
+limitation.
 
 The REST sequence selects the HTTP response. TxLINE V2 does not include `seq`,
 `action`, or `statusId` in the on-chain payload, so Veil reports those values as

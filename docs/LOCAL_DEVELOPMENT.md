@@ -434,9 +434,11 @@ fee allowance, and `VEIL_DEMO_AUTHORITY_RESERVE_LAMPORTS` afterward.
 
 The repository also applies conservative in-memory per-IP and global limits in
 the hosted devnet profile. Those counters and the creation queue are not shared
-between horizontally scaled or serverless instances. Before public hosting,
-configure a platform-level distributed rate limit/single-writer budget guard,
-set spend alerts, and keep only the disposable demo budget in this hot key.
+between horizontally scaled or serverless instances. The public judge host adds
+a Vercel WAF fixed-window IP limit and keeps only a disposable devnet budget in
+the hot key, protected by the configured authority reserve. A distributed
+session budget and spend alerts remain recommended for any longer-lived or
+higher-value deployment.
 
 Start the app:
 
@@ -466,9 +468,10 @@ TxLINE SHA-256:      a645f9d61fc06e743a5bbcb0ebac0a6d7fdd7387dae67f413ab9b769950
 Logs show TxLINE invoke/success followed by Veil success. A later browser-driven
 devnet run completed reveal/finalize/claim, and a separate run refunded an
 unopened ticket. The finalized evidence is in
-[`submission/DEVNET_EVIDENCE.md`](submission/DEVNET_EVIDENCE.md). Neither run
-claims public hosting. The procedure below remains the acceptance gate for any
-replacement fixture or binary.
+[`submission/DEVNET_EVIDENCE.md`](submission/DEVNET_EVIDENCE.md). A later clean
+browser run completed the same winning path from the public Vercel deployment.
+The procedure below remains the acceptance gate for any replacement fixture or
+binary.
 
 A release candidate passes only when all of the following are true:
 
