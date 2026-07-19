@@ -232,7 +232,17 @@ export function VeilExperience({ config }: Readonly<{ config: PublicConfig }>) {
         const resolveSignature = result.resolveSignature;
         if (resolveSignature !== null)
           setSignatures((current) => [...current, resolveSignature]);
-        setMarket(result.result);
+        // The resolve response is market-scoped and intentionally has no
+        // participant position. Refresh it immediately so a winning local
+        // ticket can enter the short reveal window without waiting for the
+        // background poll. Keep the resolve receipt, including its signature.
+        const refreshed = await fetchMarket(session.market, position);
+        setMarket({
+          ...refreshed,
+          ...(result.result.receipt === undefined
+            ? {}
+            : { receipt: result.result.receipt }),
+        });
         setNotice(
           isSurfpool
             ? "The local ABI stub accepted the synthetic fixture. This does not prove a real TxLINE Merkle path."
