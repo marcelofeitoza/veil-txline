@@ -1,87 +1,165 @@
-# Demo Script and Storyboard
+# Demo Video Package
 
-Target runtime: **4 minutes 40 seconds**. The official maximum is five minutes.
-The demo must show a working product, not slides alone.
+Target: a public, signed-out video no longer than five minutes for the
+**Prediction Markets and Settlement** track.
 
-## Recording gate
+## Capture status
 
-Do not record the final submission video until all of these are true:
-
-- `TODO_PUBLIC_APP_URL` shows **SOLANA DEVNET · TXLINE**.
-- Veil is verified executable on devnet at
-  [`2mxft...sjbqJ`](https://explorer.solana.com/address/2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ?cluster=devnet),
-  deployed in
-  [transaction `5jME2f...4nFSE`](https://explorer.solana.com/tx/5jME2fCnGbUsafdfDsMHj1tjVb2k7t4P6B2VHmiMvgSREVrQ8GKaEqACmPfCQBzwb8GrtjWWjge7eccX3Yg4nFSE?cluster=devnet).
-- A real TxLINE proof completed the Veil → TxLINE CPI path in
-  [transaction `4ni9mmA9...yjQs6i`](https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet).
-- The verified resolve link above and
-  [claim `4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet)
-  open in Solana Explorer.
-- The verified proof has 13 nodes, a 573-byte input, and an 885-byte complete
-  transaction.
-- The winning UI choice is **YES**, based on final score `3–1` for fixture
-  `18222446`.
-- No credential, secret key, raw licensed proof response, private RPC URL, or
-  restricted third-party logo or mark appears anywhere in the recording.
-
-The video may cut across countdown waits, but say that it is a cut and preserve
-one coherent market/Position address. Never splice the synthetic local stub
-into a segment labelled as real TxLINE.
-
-## Storyboard
-
-| Time      | Screen and action                                                                                                                           | Suggested narration                                                                                                                                                                                                                                                                                                                                                                                                   | Required evidence                                                                                                                                                                                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0:00–0:20 | Open `TODO_PUBLIC_APP_URL`. Hold on the hero, network badge, and program link.                                                              | “Veil is a devnet prediction pool where your choice is sealed before settlement. TxLINE proves the final score on Solana; only a winning ticket needs to open.”                                                                                                                                                                                                                                                       | **SOLANA DEVNET · TXLINE**, Veil name, program address link.                                                                                                                                               |
-| 0:20–0:43 | Scroll to “Your choice is sealed, not your wallet” and the privacy-boundary row.                                                            | “This is selective disclosure, not wallet anonymity. Solana still shows the funder, fixed test stake, market, timing, and commitment. Before reveal, the outcome and nonce are absent from account state.”                                                                                                                                                                                                            | Privacy disclosure visible on screen.                                                                                                                                                                      |
-| 0:43–1:03 | Click **Start private replay**. Point to the generated local identity, Market link, and fixed test stake.                                   | “The browser creates a non-extractable signer in IndexedDB. The server derives one deterministic market for this identity and supplies test SOL only while its balance is zero, so a judge needs no wallet extension, purchase, or service account.”                                                                                                                                                                  | Fresh identity and Market address; no wallet popup.                                                                                                                                                        |
-| 1:03–1:33 | Select **YES**, then click **Seal & commit**. Open the public market API in a second tab using the displayed Market and Position addresses. | “The browser generates a random nonce and sends only a domain-separated SHA-256 commitment. Here the committed Position reports `outcome: null` and `recipient: null`; the commitment, funder, and stake remain public.”                                                                                                                                                                                              | Commit signature plus `/api/markets/{market}?position={position}` showing `state: committed`, `outcome: null`, and `recipient: null`.                                                                      |
-| 1:33–1:48 | Return to the app. Cut past the commit countdown, with a small caption: “commit window elapsed.” Click **Validate final proof**.            | “After committing closes, this server-only action fetches the allowlisted TxLINE proof and submits one bounded settlement transaction.”                                                                                                                                                                                                                                                                               | Same Market/Position as the previous shot. No synthetic badge or stub label.                                                                                                                               |
-| 1:48–2:28 | Show the settlement receipt. Point first to “PROOF-BOUND ON CHAIN,” then to “SELECTED BY TXLINE API.” Open the resolve transaction.         | “Veil derives the daily root from the proof timestamp, requires TxLINE ownership, and CPIs into `validate_stat_v2`. TxLINE validated fixture 18222446 at three to one; Veil derived YES on-chain. The 885-byte transaction consumed 219,455 compute units. The receipt separates proof-bound fixture, scores, timestamp, and root from REST sequence, action, and status metadata, which V2 does not prove on-chain.” | Root `FtnZq4...192HdH`; [resolve transaction `4ni9mmA9...yjQs6i`](https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet). |
-| 2:28–2:51 | Return to the app and click **Reveal winning ticket**. Point to the Position state.                                                         | “Only the recipient can open the winning ticket. Reveal checks the committed outcome and nonce, then records the eligible winner. A losing opening can remain in the browser forever.”                                                                                                                                                                                                                                | Reveal signature and Position state `revealed`.                                                                                                                                                            |
-| 2:51–3:23 | Cut past the reveal countdown with a caption. Click **Finalize settlement**, then point to the newly started settlement countdown.          | “Finalization is permissionless. Importantly, the claim window starts from this actual finalization transaction, so late finalization cannot erase a winner’s claim period.”                                                                                                                                                                                                                                          | Market enters `claims`; non-zero settlement deadline appears only after finalization.                                                                                                                      |
-| 3:23–3:43 | Click **Claim payout** and open the claim transaction.                                                                                      | “The recipient signs one claim against the fixed payout snapshot. The program marks the Position before transferring, and duplicate claims are rejected in the test suite.”                                                                                                                                                                                                                                           | **Flow complete**, claim [`4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet).                    |
-| 3:43–4:12 | Open the two-participant section of `DEVNET_EVIDENCE.md`, then `ARCHITECTURE.md` and the final verification summary.                        | “A separate finalized run put two opposite sealed tickets in one pool. Only the winner opened and claimed both ten-million-lamport stakes; the losing Position still exposes neither outcome nor recipient. The implementation is a new Pinocchio program with bounded proof input, compiled-SBF tests, and an exact-ID Surfpool lifecycle.”                                                                          | Shared Market `EqT9x...ieo6`, pooled payout `20000000`, public repo at `TODO_GIT_COMMIT_SHA`, and truthful final test output.                                                                              |
-| 4:12–4:32 | Open `docs/API_FEEDBACK.md` briefly, then return to the app’s historical-replay note.                                                       | “The daily-root model and validation primitive worked well. Our main feedback is to document proof-bound versus API-only fields and publish a raw CPI example plus packet-depth guidance. This is historical replay, so it proves the integration flow—not live pre-event secrecy.”                                                                                                                                   | Feedback and historical-replay limitation visible.                                                                                                                                                         |
-| 4:32–4:40 | End on the proof receipt and program link.                                                                                                  | “Veil: commit first, let TxLINE prove the result, and reveal only if you win.”                                                                                                                                                                                                                                                                                                                                        | Product, TxLINE role, and working devnet evidence in one frame.                                                                                                                                            |
-
-## Pre-recorded facts card
-
-Keep this beside the recording setup so the narration uses verified values:
+The coherent page-only lifecycle recording is complete. Its opening must be
+replaced with the corrected post-deployment hero, and the Explorer/repository
+inserts below must be added before narration. The lifecycle was captured from
+[veil-txline.vercel.app](https://veil-txline.vercel.app) at 1920×1080 and 30
+fps, with no desktop, credentials, ticket export, private RPC, or raw TxLINE
+response visible. It is an ignored local artifact:
 
 ```text
-Public app:                 TODO_PUBLIC_APP_URL
-Public repo + revision:     https://github.com/marcelofeitoza/veil-txline @ TODO_GIT_COMMIT_SHA
-Veil deployment tx:         5jME2fCnGbUsafdfDsMHj1tjVb2k7t4P6B2VHmiMvgSREVrQ8GKaEqACmPfCQBzwb8GrtjWWjge7eccX3Yg4nFSE
-Deployment slot:            477254495
-ProgramData:                Bc7Tt9KquYwHjv11Z6B2E4r3zFs4y7imSDyLFTjqLAeo
-Deployed bytecode SHA-256:  6363f2d040e7f5e6b4e2b489667ba506342f15cc24407670f20b6a13f7705aba
-Replay fixture:             18222446
-Participant labels:         Argentina / Switzerland
-Final score:                3 / 1
-Winning pick:               YES
-Proof timestamp ms:         1783828222499
-Daily root:                 FtnZq4V8mp56GUNEGGXfL1MuyT81cvoz59yeKn192HdH
-Proof nodes / input bytes:  13 / 573
-Transaction bytes / CU:     885 / 219455
-Resolve slot:               477259603
-Resolve signature:          4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i
-Reveal signature:           2i8hHxbM9hM1uCipSFZ6psE95zNm4UY4MuLQXXfoNLniitNnLeXXqhB2dTVAAwSaSCK13RF16YK4UxneYHXQAsTC
-Finalize signature:         4WGKHbwK6QsFaZSAY2MtBkkEQnLKKJpFrDAhwnrFe8rvDfZfExyHZj1to3gzdzw9AKJcWgs7HszW13moL2w9E5GC
-Claim signature:            4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH
-Pooled Market:              EqT9xUgd792wcYGQR5EbFbrMUt8RM2GzcgxYCru9ieo6
-Pooled payout:              20000000 lamports from two 10000000-lamport stakes
-Pooled claim signature:     2z1pAoWABjd36qrtN2FEir1pC8vamoSggav9yF7jB5nB8qfdVUwHUaLpZdGK2qxBaqcXQvs5aotWxpydogcKww25
+artifacts/video/veil-guided-demo-silent.mp4
 ```
 
-## Editing and publishing checks
+`ffprobe` reports H.264, 1920×1080, 30 fps, 96.4 seconds, and 6.8 MB. Do not
+publish this pre-edit master because its opening retains superseded copy. The
+recording contains four source segments joined at 26.3667, 53.7334, and 88.8667
+seconds: start/commit, proof/reveal, finalize/claim, and a separate GitHub
+pooled-evidence page. Countdown waits were omitted rather than accelerated
+invisibly.
 
-- Keep the final export at or below `05:00`; target `04:40` leaves margin.
-- Use readable zoom and captions for addresses, scores, receipt fields, and
-  transaction status.
-- Do not call the historical replay a live prediction test.
-- Do not call wallet activity anonymous or the stake hidden.
-- Do not say REST `seq`, `action`, or `statusId` is proven on-chain.
-- Do not describe a local **Exercise ABI stub** result as real TxLINE evidence.
-- Do not show a failed/edited Explorer URL; test every link signed out first.
-- Include the public video URL as `TODO_DEMO_VIDEO_URL` in the submission form.
+The recorded hosted lifecycle uses one coherent run:
+
+- Market:
+  [`9DLrtXbsUyb9NveZrRzhRVPjnmxPt582jxSEfUrTAC6g`](https://explorer.solana.com/address/9DLrtXbsUyb9NveZrRzhRVPjnmxPt582jxSEfUrTAC6g?cluster=devnet)
+- Position:
+  [`JAaoTbafw5zBMJmht2zf4HGxgcBmi79V63EumbHCqgA4`](https://explorer.solana.com/address/JAaoTbafw5zBMJmht2zf4HGxgcBmi79V63EumbHCqgA4?cluster=devnet)
+- Commit:
+  [`2Jknh59u...GLwxkUmT`](https://explorer.solana.com/tx/2Jknh59uiyLbXjQErpytojktoixnz3V62zBogHGoSYFxexuE9TEzLCSRMxudadBNjzL6ZehwRY27jkiJGLwxkUmT?cluster=devnet)
+- Resolve:
+  [`phx7hJhF...fG4UwsAw`](https://explorer.solana.com/tx/phx7hJhFqoDsMpbqcdGLrzSWyNznhKvXEEf2QZPtFPTdptuManvesiqAoZGwukwmX2e4ZWmn5uEjTVefG4UwsAw?cluster=devnet)
+- Reveal:
+  [`4MSjzpuq...MNsK7Fsj`](https://explorer.solana.com/tx/4MSjzpuqesigJ6iYeT2xs2eViL9jxmVxwm44kmXz3wSCngcrBxEySkRC6V5MthTucBAsxEX3WxoAuC4nMNsK7Fsj?cluster=devnet)
+- Finalize:
+  [`3QV33t4h...mmd7Td5a`](https://explorer.solana.com/tx/3QV33t4hqoTXMuxfbY8LcgBEFLHJaaRUfRwCcEPPkexVRiV9z9Vb3BL8rEYkUdxpQXtrUKRipxUCqDtNmmd7Td5a?cluster=devnet)
+- Claim:
+  [`2aCq61Dk...M4weJvAG`](https://explorer.solana.com/tx/2aCq61Dkh8Z9y96ZEi25zytwxR4Me3HHhbQbYmh3KvQeoQdqvHyuLyp6GfigA7YmSujQqaY8zyaC1meM4weJvAG?cluster=devnet)
+
+Every transaction is finalized. The recording then shows the separate
+two-participant Market `EqT9x...ieo6`, where one winner claimed both fixed
+stakes and the losing Position remained unopened.
+
+## Recommended finishing tool
+
+Use [Descript](https://www.descript.com/pricing) Hobbyist for the final edit.
+It accepts the MP4, supports paragraph-level
+[AI speech](https://help.descript.com/hc/en-us/articles/10166020211085-Generate-text-to-speech-audio),
+script-derived [captions](https://help.descript.com/hc/en-us/articles/37469585005197-Add-and-style-captions),
+transcript/timeline editing, and a 1080p
+[MP4 export](https://help.descript.com/hc/en-us/articles/10255814959245-Export-an-mp4-video-or-a-GIF).
+The free tier is useful for rehearsal but its 720p/watermark limits are weaker
+for text-heavy judging footage. Do not add an AI avatar or generated product
+footage; the real application should remain the visual source.
+
+Suggested workflow:
+
+1. Import `veil-guided-demo-silent.mp4`.
+2. Split the narration below into one scene per paragraph.
+3. Generate each paragraph with one neutral ElevenLabs v3 stock voice, then
+   convert generated speech to regular audio before detailed timing.
+4. Add the signed-out Explorer, repository, and refreshed pooled-evidence clips
+   listed below. Label both countdown joins and introduce the GitHub insert as
+   **Separate finalized pooled run**.
+5. Add two-line captions and correct the pronunciation dictionary below.
+6. Export 1080p/30 fps, High quality, approximately −14 LUFS, then use
+   `ffprobe` to verify duration under five minutes.
+7. Upload to a public YouTube or Loom URL and verify playback signed out.
+
+## Final shot list
+
+| Time      | Visual                                                                                        |
+| --------- | --------------------------------------------------------------------------------------------- |
+| 0:00–0:20 | Refreshed hero: Solana devnet, deployed program, Pinocchio, and V2 CPI.                       |
+| 0:20–0:50 | Start the replay, choose YES, seal, and show the public commitment/Position UI.               |
+| 0:50–1:25 | Label the commit-window join; validate TxLINE and show the proof-bound receipt.               |
+| 1:25–1:55 | Reveal, label the reveal-window join, finalize, claim, and end on **Flow complete**.          |
+| 1:55–2:20 | Signed-out Explorer: finalized resolve, TxLINE invoke/success, Veil success, metrics overlay. |
+| 2:20–2:45 | Label and show the separate pooled evidence: two stakes paid to one winner, loser unopened.   |
+| 2:45–3:05 | Repository inserts: standalone boundary, Pinocchio-only program, tests, and Surfpool.         |
+| 3:05–3:20 | Historical-replay limitation; finish on the real TxLINE settlement receipt.                   |
+
+The 96.4-second lifecycle source does not by itself support the narration
+length. The final edit must use the additional Explorer, repository, and
+evidence footage above rather than filling the gap with long static holds.
+
+## Narration
+
+This is Veil, a standalone Solana devnet prediction pool built from scratch for
+TxODDS. A player commits first, TxLINE proves the final score, and only a winning
+ticket needs to open. Its program uses Pinocchio directly—no Anchor—and CPIs
+into the official TxLINE program's validate-stat-V-two instruction.
+
+The privacy boundary is precise. Veil does not hide the wallet, fixed stake,
+market, or timing. The browser keeps the choice and random nonce locally and
+submits a SHA-256 commitment. The Position contains no choice or nonce, so a
+losing ticket can remain unopened.
+
+I'll start a real devnet replay. The browser creates a non-extractable signer in
+Indexed D-B, and the demo supplies test S-O-L. Judges need no wallet extension,
+account, purchase, or funds. I choose YES: Argentina scores strictly more than
+Switzerland, then seal the ticket.
+
+The commitment binds the ticket domain, Veil program, Market, outcome, fixed
+stake, recipient, funder, and nonce. The Position address is derived afterward
+from the Market, funder, and commitment. Participation and the stake remain
+public—this is selective disclosure, not anonymity.
+
+I've cut the countdown. Validate final proof fetches the allowlisted TxLINE
+record and sends one packet-bounded transaction. Veil checks the proof envelope,
+daily-root owner, and exact TxLINE return program and success byte. TxLINE proves
+fixture one eight two two two four four six finished three to one, so Veil
+derives YES on-chain. The receipt separates proof-bound score, fixture, keys and
+period, and daily root from API-selected sequence, action, and status metadata.
+
+The winner now reveals YES and the nonce. After the labelled reveal-window cut,
+finalization snapshots the equal-share payout and starts a fresh claim window.
+The recipient signs, receives the payout, and the interface reaches Flow
+complete.
+
+Here is the finalized resolve in Solana Explorer. Its logs show the official
+TxLINE program invoked successfully, followed by Veil success. The transaction
+is 885 bytes, carries a 573-byte validation input with 13 proof nodes, and used
+219,455 compute units.
+
+This separate finalized pooled run proves the economics. Two distinct funders
+committed opposite outcomes into one Market, each staking ten million lamports.
+Only the winner opened and claimed all twenty million; the losing Position
+remains committed with outcome unset and recipient zero.
+
+The public repository is fully standalone. It contains the Pinocchio program,
+hand-written codecs, server-only resolver, compiled-S-B-F tests, and an
+exact-address Surfpool environment. Surfpool makes local development
+deterministic; every transaction shown here uses Solana devnet.
+
+One honest limit: this is historical replay. The result was already knowable,
+so it proves the real commitment and TxLINE settlement path, not live pre-event
+secrecy. Veil's promise is narrower: seal the choice, prove the result, and
+reveal only if you win.
+
+## Pronunciation dictionary
+
+- Veil — “vayl”
+- TxODDS — “tee-ex odds”
+- TxLINE — “tee-ex line”
+- Pinocchio — “pin-OH-key-oh”
+- Solana — “so-LAH-nuh”
+- CPI — “C-P-I”
+- V2 — “V two”
+- SHA-256 — “S-H-A two fifty-six”
+- SBF — “S-B-F”
+- IndexedDB — “indexed D-B”
+- lamports — “LAM-ports”
+- nonce — “nahns”
+- fixture `18222446` — “one eight two two two four four six”
+
+## Remaining user action
+
+The final narration/export and public video upload require the user's Descript
+or chosen video account. Record the public URL in the submission form only
+after signed-out playback, captions, audio level, 1080p text readability, and
+the sub-five-minute duration are verified.

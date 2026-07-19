@@ -7,8 +7,9 @@ service.
 
 ## Hosted devnet walkthrough
 
-Application: `TODO_PUBLIC_APP_URL`<br>
-Expected revision: `TODO_GIT_COMMIT_SHA`<br>
+Application: [veil-txline.vercel.app](https://veil-txline.vercel.app)<br>
+Expected revision: the final release tag `world-cup-submission` once created;<br>
+until then, use the production build reported by `/api/config`.<br>
 Expected Veil program:
 [`2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ`](https://explorer.solana.com/address/2mxftMTNPopkLUYq61Ri2YkQTZURdmbnQwU9F48sjbqJ?cluster=devnet)
 
@@ -21,15 +22,16 @@ Verified deployment evidence:
   `6363f2d040e7f5e6b4e2b489667ba506342f15cc24407670f20b6a13f7705aba`,
   verified identical to the release artifact.
 
-Real TxLINE compatibility is separately evidenced by
-[resolve transaction `4ni9mmA9...yjQs6i`](https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet):
+Real TxLINE compatibility is separately evidenced by the public-host
+[resolve transaction `4QUso4mi...6iE1JRYX`](https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet):
 fixture `18222446`, final score `3–1`, daily root
 [`FtnZq4...192HdH`](https://explorer.solana.com/address/FtnZq4V8mp56GUNEGGXfL1MuyT81cvoz59yeKn192HdH?cluster=devnet), `885` transaction
 bytes, `219455` CU, and confirmed TxLINE invoke/success followed by Veil
 success. The same browser market then completed reveal, finalization, and claim;
 all finalized signatures are in
-[`DEVNET_EVIDENCE.md`](DEVNET_EVIDENCE.md). This does not claim that the final
-public host has been deployed or tested.
+[`DEVNET_EVIDENCE.md`](DEVNET_EVIDENCE.md). The signed-out production alias,
+security headers, public configuration, and complete hosted lifecycle have all
+been tested.
 
 The verified release profile and real-devnet run use:
 
@@ -39,15 +41,16 @@ Participant 2:       Switzerland
 Final score:         3–1
 Winning UI choice:   YES
 Commit window:       90 seconds
-Reveal window:       300 seconds
-Settlement window:   600 seconds
-Resolve transaction: https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet
-Claim transaction:   https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet
+Reveal window:       30 seconds
+Settlement window:   120 seconds
+Resolve transaction: https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet
+Claim transaction:   https://explorer.solana.com/tx/tYeEjKgBkB8jcNVtkt7SW2PBMrHPnxmswFLM6EtRrzQkSUvNoyJJEDHFGi1sVFHqPCPqxBNe5Ji27bqN8XVtHqx?cluster=devnet
 ```
 
 ### Successful claim path
 
-1. Open `TODO_PUBLIC_APP_URL` in a clean signed-out browser. Confirm the header
+1. Open [veil-txline.vercel.app](https://veil-txline.vercel.app) in a clean
+   signed-out browser. Confirm the header
    says **SOLANA DEVNET · TXLINE**, not **SURFPOOL LOCAL** or **TXLINE ABI
    STUB**.
 2. Wait for **LOCAL IDENTITY** to show an address, then click **Start private
@@ -93,9 +96,10 @@ Claim transaction:   https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxN
     action should become **Flow complete** and the claim transaction should
     succeed.
 
-Expected total interactive time is approximately eight minutes. The browser must remain on
-the same origin because its signer and ticket are stored locally. Do not clear
-site data between commit and reveal.
+Expected interactive time is approximately three minutes plus devnet
+confirmation latency. The browser must remain on the same origin because its
+signer and ticket are stored locally. Do not clear site data between commit and
+reveal.
 
 ### Losing-ticket/refund path
 
@@ -205,4 +209,4 @@ GET https://txline-dev.txodds.com/api/scores/stat-validation
 | Resolve reports a proof/packet error             | Record the request ID and stop. Do not substitute the local ABI-stub result for the failed real integration.                                 |
 | Explorer link does not show devnet               | Stop and report it; the submitted deployment must use Solana devnet.                                                                         |
 
-Issue contact: `TODO_JUDGE_SUPPORT_CONTACT`
+Issue contact: [GitHub Issues](https://github.com/marcelofeitoza/veil-txline/issues)

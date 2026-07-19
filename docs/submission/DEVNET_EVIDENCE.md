@@ -1,15 +1,18 @@
 # Finalized Solana Devnet Evidence
 
-This is the sanitized public evidence for Veil's guarded CLI pooled proof and
-browser-driven Solana devnet tests. Every transaction below is finalized. Each
-run used the real Veil and TxLINE devnet programs; no local TxLINE ABI stub was
-involved.
+This is the sanitized public evidence for Veil's Solana devnet tests,
+comprising a guarded CLI pooled proof and browser-driven lifecycles. Every
+transaction below is finalized. Each run used the real Veil and TxLINE devnet
+programs; no local TxLINE ABI stub was involved.
 
-This evidence does **not** claim that the application is publicly hosted. This
-document and the sanitized local artifacts contain no credential, signer
-secret, ticket nonce, or raw TxLINE API JSON response. The linked winning reveal
-and resolve transactions necessarily publish the winning opening and canonical
-encoded validation input on-chain.
+The signed-out judge build is publicly available at
+[veil-txline.vercel.app](https://veil-txline.vercel.app). Its hosted winning run
+below used build `7b325f6636ce`, whose
+[main CI run](https://github.com/marcelofeitoza/veil-txline/actions/runs/29669312168)
+passed. This document and the sanitized local artifacts contain no credential,
+signer secret, ticket nonce, or raw TxLINE API JSON response. The linked winning
+reveal and resolve transactions necessarily publish the winning opening and
+canonical encoded validation input on-chain.
 
 ## Result selection
 
@@ -31,9 +34,10 @@ not proof-bound V2 fields.
 ## Two-participant pooled payout
 
 A guarded CLI run created two ephemeral participant keypairs, seeded each from
-the demo faucet, and had each distinct funder sign and fund one opposite-outcome
-Position. After the real TxLINE CPI resolved the shared Market, the runner
-revealed only the winning ticket. The winner then claimed both fixed stakes.
+the project demo authority, and had each distinct funder sign and fund one
+opposite-outcome Position. After the real TxLINE CPI resolved the shared Market,
+the runner revealed only the winning ticket. The winner then claimed both fixed
+stakes.
 
 - Market:
   [`EqT9xUgd792wcYGQR5EbFbrMUt8RM2GzcgxYCru9ieo6`](https://explorer.solana.com/address/EqT9xUgd792wcYGQR5EbFbrMUt8RM2GzcgxYCru9ieo6?cluster=devnet)
@@ -72,27 +76,31 @@ pnpm devnet:pooled-proof -- --confirm-devnet-pooled-proof
 
 The command requires the owner-only demo-authority key and TxLINE credential
 file described in the deployment guide. It stores only a sanitized, ignored
-`0600` evidence artifact. Ephemeral participant keys and the losing ticket nonce
-never leave process memory. The winning ticket nonce and canonical encoded
-validation input are published in their on-chain transactions as required by
-the protocol, but are not copied into the artifact.
+`0600` evidence artifact. Ephemeral participant private key material and the
+losing ticket opening remain process-memory only. The winning ticket nonce and
+canonical encoded validation input are published in their on-chain transactions
+as required by the protocol, but are not copied into the artifact.
 
-## Winning browser lifecycle
+## Public-host winning browser lifecycle
+
+This lifecycle was executed from the public production URL in a clean browser.
+The client used a fresh browser-local identity, one coherent Market and
+Position, and the guided primary action from start through payout.
 
 - Market:
-  [`G6x3pRiuqH4MbUcQv1wMXmHAiDACEnMwgpvKuQtoj9MW`](https://explorer.solana.com/address/G6x3pRiuqH4MbUcQv1wMXmHAiDACEnMwgpvKuQtoj9MW?cluster=devnet)
+  [`6xx7kaK1yDWtYoxstasW1u5j39Frq6Z1vb95eJkxg8Qp`](https://explorer.solana.com/address/6xx7kaK1yDWtYoxstasW1u5j39Frq6Z1vb95eJkxg8Qp?cluster=devnet)
 - Position:
-  [`5XmWzd4QCLYHC71uam1bAKYiRwM4U7SbRZ77KBVDVwGw`](https://explorer.solana.com/address/5XmWzd4QCLYHC71uam1bAKYiRwM4U7SbRZ77KBVDVwGw?cluster=devnet)
+  [`7tzKbmuPJDFUgn6VcKb2XSMJzFfBJKkMmLWKvn66krGV`](https://explorer.solana.com/address/7tzKbmuPJDFUgn6VcKb2XSMJzFfBJKkMmLWKvn66krGV?cluster=devnet)
 - Recipient:
-  [`6qwe6YMPJY4VG8s1Ly3SkoJqsD7deTmCjRQiYjErnovS`](https://explorer.solana.com/address/6qwe6YMPJY4VG8s1Ly3SkoJqsD7deTmCjRQiYjErnovS?cluster=devnet)
+  [`BvzqsWnE7TVMuxec1PKxjd671i4esiS5yTBq6iZfRcbt`](https://explorer.solana.com/address/BvzqsWnE7TVMuxec1PKxjd671i4esiS5yTBq6iZfRcbt?cluster=devnet)
 
-| Step                       | Finalized transaction                                                                                                                                          |        Slot | Compute units |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: | ------------: |
-| Commit                     | [`2wR7Y6p...QoNn5C`](https://explorer.solana.com/tx/2wR7Y6pzmVTdSCEiDsCzDYAJBdMxqANNT2EjrynvqpxhNafzysRoq5BUQCNX2geQZkKbXuG5SSivsjksV6QoNn5C?cluster=devnet)   | `477259460` |       `12701` |
-| Resolve through TxLINE CPI | [`4ni9mmA9...yjQs6i`](https://explorer.solana.com/tx/4ni9mmA9tfe9LuVb6FHpz2CGkDFHSJqBWs2YtgAkJGryy9khkoecvB6VKP5j2XueGZpx5xZNQ14vAiZ22yqjQs6i?cluster=devnet)  | `477259603` |      `219455` |
-| Reveal winning opening     | [`2i8hHxbM...HXQAsTC`](https://explorer.solana.com/tx/2i8hHxbM9hM1uCipSFZ6psE95zNm4UY4MuLQXXfoNLniitNnLeXXqhB2dTVAAwSaSCK13RF16YK4UxneYHXQAsTC?cluster=devnet) | `477259685` |        `4348` |
-| Finalize settlement        | [`4WGKHbwK...w9E5GC`](https://explorer.solana.com/tx/4WGKHbwK6QsFaZSAY2MtBkkEQnLKKJpFrDAhwnrFe8rvDfZfExyHZj1to3gzdzw9AKJcWgs7HszW13moL2w9E5GC?cluster=devnet)  | `477260466` |        `2131` |
-| Claim payout               | [`4XAkkfGa...pVSWgH`](https://explorer.solana.com/tx/4XAkkfGaudVqZbE6MsGyoygYPuxNVwSSKTAJV4ErXDM6TANheisU3LHQXrgwS7cTmj8GhQPrrxsTy9LkTdpVSWgH?cluster=devnet)  | `477260502` |        `5917` |
+| Step                       | Finalized transaction                                                                                                                                           |        Slot | Compute units |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: | ------------: |
+| Commit                     | [`2eyqoUD1...Wt7DaMUr`](https://explorer.solana.com/tx/2eyqoUD15VhdN2hfqauFJ2DjLJhwZgi9aiQeUBbwjgVLVb8wQZtWRaNhS2q6xL3S27j12e3b8auDPbQpWt7DaMUr?cluster=devnet) | `477275959` |        `9701` |
+| Resolve through TxLINE CPI | [`4QUso4mi...6iE1JRYX`](https://explorer.solana.com/tx/4QUso4midwQFDYvCSfkKHq5DxNZUbvyNQFwgibsNx1VfEL3dUtxPRoMCsUjHPfib13D6yFv2coFef2XH6iE1JRYX?cluster=devnet) | `477276201` |      `219455` |
+| Reveal winning opening     | [`69MtSM85...Vw6pGLBh`](https://explorer.solana.com/tx/69MtSM85RU1tzVbt1ZUx1cG6bHrUtWsuhazLAW9BBqcQ16qqTF99rWkySYs1iEJ3trg3QodcM1oyfTcVw6pGLBh?cluster=devnet)  | `477276224` |        `4348` |
+| Finalize settlement        | [`2MJax8J2...6bsU3feK`](https://explorer.solana.com/tx/2MJax8J2gtnip83EZDm2FGVAsjegYP2eVz4KB8KQPKwu6MvQwnNtFFa7RHZxK9gsU3hnRqDsVhZzQ4pz6bsU3feK?cluster=devnet) | `477276315` |        `2131` |
+| Claim payout               | [`tYeEjKgB...N8XVtHqx`](https://explorer.solana.com/tx/tYeEjKgBkB8jcNVtkt7SW2PBMrHPnxmswFLM6EtRrzQkSUvNoyJJEDHFGi1sVFHqPCPqxBNe5Ji27bqN8XVtHqx?cluster=devnet)  | `477276340` |        `5917` |
 
 The final Market state is `claims`, with `revealedWinners = 1`,
 `payoutPerWinner = 10000000` lamports, and `totalPaid = 10000000` lamports.
@@ -102,6 +110,34 @@ published by the reveal.
 The resolve transaction is 885 bytes. It contains 13 proof nodes and a
 573-byte raw validation input under Veil's canonical transaction formula. Its
 logs show TxLINE invoke/success followed by Veil success.
+
+## Recorded hosted lifecycle
+
+The silent 1080p source capture in the video package records a second complete
+run from the same public build. These are the exact Market, Position, and
+transactions visible in that footage:
+
+- Market:
+  [`9DLrtXbsUyb9NveZrRzhRVPjnmxPt582jxSEfUrTAC6g`](https://explorer.solana.com/address/9DLrtXbsUyb9NveZrRzhRVPjnmxPt582jxSEfUrTAC6g?cluster=devnet)
+- Position:
+  [`JAaoTbafw5zBMJmht2zf4HGxgcBmi79V63EumbHCqgA4`](https://explorer.solana.com/address/JAaoTbafw5zBMJmht2zf4HGxgcBmi79V63EumbHCqgA4?cluster=devnet)
+- Recipient:
+  [`5RmoDL1rfNp5PqJL4NMu1gAiP3zjnBPKWmgYYUEKJ3qx`](https://explorer.solana.com/address/5RmoDL1rfNp5PqJL4NMu1gAiP3zjnBPKWmgYYUEKJ3qx?cluster=devnet)
+
+| Step                       | Finalized transaction                                                                                                                                           |        Slot | Compute units |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: | ------------: |
+| Commit                     | [`2Jknh59u...GLwxkUmT`](https://explorer.solana.com/tx/2Jknh59uiyLbXjQErpytojktoixnz3V62zBogHGoSYFxexuE9TEzLCSRMxudadBNjzL6ZehwRY27jkiJGLwxkUmT?cluster=devnet) | `477277138` |       `11201` |
+| Resolve through TxLINE CPI | [`phx7hJhF...fG4UwsAw`](https://explorer.solana.com/tx/phx7hJhFqoDsMpbqcdGLrzSWyNznhKvXEEf2QZPtFPTdptuManvesiqAoZGwukwmX2e4ZWmn5uEjTVefG4UwsAw?cluster=devnet)  | `477277480` |      `219455` |
+| Reveal winning opening     | [`4MSjzpuq...MNsK7Fsj`](https://explorer.solana.com/tx/4MSjzpuqesigJ6iYeT2xs2eViL9jxmVxwm44kmXz3wSCngcrBxEySkRC6V5MthTucBAsxEX3WxoAuC4nMNsK7Fsj?cluster=devnet) | `477277512` |        `4348` |
+| Finalize settlement        | [`3QV33t4h...mmd7Td5a`](https://explorer.solana.com/tx/3QV33t4hqoTXMuxfbY8LcgBEFLHJaaRUfRwCcEPPkexVRiV9z9Vb3BL8rEYkUdxpQXtrUKRipxUCqDtNmmd7Td5a?cluster=devnet) | `477277604` |        `2131` |
+| Claim payout               | [`2aCq61Dk...M4weJvAG`](https://explorer.solana.com/tx/2aCq61Dkh8Z9y96ZEi25zytwxR4Me3HHhbQbYmh3KvQeoQdqvHyuLyp6GfigA7YmSujQqaY8zyaC1meM4weJvAG?cluster=devnet)  | `477277613` |        `5917` |
+
+The final Market state is `claims`: `totalPositions = 1`, `totalLocked =
+10000000`, `revealedWinners = 1`, `payoutPerWinner = 10000000`, and `totalPaid
+= 10000000` lamports. The Position is `claimed` with outcome `1` and the
+recipient above. The recorded resolve is 885 bytes and consumed 219455 CU. Its
+canonical layout contains the same 13-node, 573-byte validation input documented
+in this evidence and stated in the narration.
 
 ## Unopened-ticket refund path
 
@@ -130,5 +166,5 @@ data. Participation, funding, timing, and commitment metadata remain public.
 These finalized records establish the real TxLINE settlement boundary, a
 two-participant pooled payout, and Veil's commit → resolve → reveal → finalize
 → claim/refund state transitions on Solana devnet. They do not establish live
-pre-event secrecy, wallet anonymity, public-host availability, production
-security, an audit, or suitability for real-value wagering.
+pre-event secrecy, wallet anonymity, any public-host availability guarantee,
+production security, an audit, or suitability for real-value wagering.

@@ -148,8 +148,9 @@ sequence and proof timestamp, JSON demo-authority key, and a random HMAC secret.
 Never expose a private RPC credential or authority key through a public variable.
 Set the demo fee allowance and protected authority reserve deliberately. The
 repository's ownership proof and in-memory limits are defense in depth; a public
-multi-instance deployment still requires a platform-level distributed rate
-limit or single-writer budget reservation plus spend alerts.
+multi-instance deployment still carries concurrency risk. A production-grade or
+longer-lived deployment requires a platform-level distributed rate limit or
+single-writer budget reservation plus spend alerts.
 
 Before publishing, verify `/api/config` says `solana-devnet`, the page says
 `SOLANA DEVNET`, the program account is executable, a real TxLINE root is owned
@@ -171,14 +172,16 @@ Veil:   6363f2d040e7f5e6b4e2b489667ba506342f15cc24407670f20b6a13f7705aba
 TxLINE: a645f9d61fc06e743a5bbcb0ebac0a6d7fdd7387dae67f413ab9b769950a3562
 ```
 
-This evidence contains no JWT, API token, or raw proof response. Record the same
-fields again if either binary or the selected fixture changes.
+This document contains no JWT, API token, or raw TxLINE API JSON response. The
+canonical encoded validation input is intentionally public in the linked
+transaction. Record the same public fields again if either binary or the
+selected fixture changes.
 
 A browser-driven devnet run using the same fixture subsequently completed
 commit, real TxLINE resolution, winning reveal, finalization, and claim. A
 separate zero-winner run refunded an unopened Position. See
-[`submission/DEVNET_EVIDENCE.md`](submission/DEVNET_EVIDENCE.md). These records
-do not claim a public deployment of the web application.
+[`submission/DEVNET_EVIDENCE.md`](submission/DEVNET_EVIDENCE.md). The signed-out
+judge build is public at [veil-txline.vercel.app](https://veil-txline.vercel.app).
 
 With a fresh prepared market and the full server environment loaded, capture
 that evidence through the guarded command:
@@ -201,10 +204,10 @@ pnpm devnet:pooled-proof -- --confirm-devnet-pooled-proof
 This command loads the project-owned demo authority and TxLINE credentials from
 their ignored owner-only defaults, verifies the devnet genesis hash, and writes
 only sanitized, public-safe local evidence under `artifacts/devnet/`. It never
-persists participant keys, the losing ticket nonce, or the raw TxLINE API JSON
-response locally. The winning ticket nonce and canonical encoded validation
-input are necessarily published in their on-chain transactions but are not
-copied into the evidence artifact.
+persists participant private key material, the losing ticket opening, or the raw
+TxLINE API JSON response locally. The winning ticket nonce and canonical encoded
+validation input are necessarily published in their on-chain transactions but
+are not copied into the evidence artifact.
 
 Official references:
 

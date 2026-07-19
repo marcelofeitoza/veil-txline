@@ -3,7 +3,8 @@
 Status: implemented standalone Pinocchio build, July 18, 2026. Offline
 Surfpool remains the default integration environment. Real TxLINE validation
 and complete browser-driven claim/refund paths are confirmed on Solana devnet;
-public hosting is still pending.
+the signed-out judge build is live at
+[veil-txline.vercel.app](https://veil-txline.vercel.app).
 
 ## Product boundary
 
@@ -395,7 +396,9 @@ in the TypeScript encoder/instruction builder, local stub, and golden tests.
 - The real TxLINE proof/CPI smoke passed at slot `477258047`.
 - A browser-driven devnet lifecycle reached `claimed` at slot `477260502`; a
   separate unopened Position reached `refunded` at slot `477258579`.
-- Public hosting remains an external gate.
+- Public build `7b325f6636ce` completed a coherent hosted lifecycle through
+  claim; its TxLINE resolve finalized at slot `477276201` and its claim at slot
+  `477276340`.
 
 Official Surfpool behavior referenced by this design is documented in
 [SDK installation](https://solana.com/docs/tools/surfpool/sdk/installation),
