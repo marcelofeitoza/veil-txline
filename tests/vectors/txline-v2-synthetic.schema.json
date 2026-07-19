@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veil.invalid/schemas/txline-v2-synthetic.schema.json",
+  "title": "Veil synthetic TxLINE V2 vector",
+  "type": "object",
+  "required": ["name", "synthetic", "input", "expected", "limits"],
+  "properties": {
+    "name": { "type": "string" },
+    "synthetic": { "const": true },
+    "description": { "type": "string" },
+    "input": { "type": "object" },
+    "expected": { "type": "object" },
+    "limits": { "type": "object" }
+  },
+  "additionalProperties": false
+}

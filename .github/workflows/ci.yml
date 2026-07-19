@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.14.0
+      - name: Install pnpm
+        run: npm install --global pnpm@10.15.1
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.89.0 --profile minimal --component rustfmt
+          rustup override set 1.89.0
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check standalone boundary
+        run: pnpm isolation
+      - name: Check Rust
+        run: |
+          cargo fmt --all -- --check
+          cargo check --workspace --all-targets
+          cargo test --workspace --lib
+      - name: Check TypeScript and web
+        run: |
+          pnpm format:check
+          pnpm lint
+          pnpm check
+          pnpm audit --prod --audit-level high
+          pnpm build
+
+  sbf-and-surfpool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.14.0
+      - name: Install pnpm
+        run: npm install --global pnpm@10.15.1
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.89.0 --profile minimal
+          rustup override set 1.89.0
+      - name: Install Solana CLI 3.1.8
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v3.1.8/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build and run SBF lifecycle tests
+        run: pnpm sbf:test
+      - name: Deploy exact program IDs in Surfpool
+        run: |
+          pnpm surfpool:check
+          pnpm surfpool:e2e

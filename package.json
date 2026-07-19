@@ -1,0 +1,44 @@
+{
+  "name": "veil",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "check": "pnpm -r check && pnpm surfpool:typecheck && pnpm scripts:typecheck",
+    "devnet:smoke": "NODE_OPTIONS=--conditions=react-server tsx scripts/devnet-smoke.ts",
+    "dev": "pnpm --filter @veil/web dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "isolation": "bash scripts/check-isolation.sh",
+    "lint": "pnpm -r lint",
+    "rust:test": "cargo test --workspace --lib",
+    "sbf:build": "bash scripts/build-sbf.sh",
+    "sbf:test": "bash scripts/test-sbf.sh",
+    "scripts:typecheck": "tsc -p scripts/tsconfig.json --noEmit",
+    "surfpool": "node scripts/surfpool-local.mjs",
+    "surfpool:check": "node scripts/surfpool-local.mjs --check",
+    "surfpool:e2e": "bash scripts/build-sbf.sh && tsx tests/surfpool-lifecycle.ts",
+    "surfpool:typecheck": "tsc -p tests/tsconfig.json --noEmit",
+    "test": "pnpm -r test",
+    "txline:bootstrap": "NODE_OPTIONS=--conditions=react-server tsx scripts/txline-bootstrap.ts",
+    "typecheck": "pnpm -r typecheck",
+    "verify": "bash scripts/verify.sh"
+  },
+  "devDependencies": {
+    "@solana/kit": "7.0.0",
+    "@solana/surfpool": "1.4.0",
+    "@types/node": "24.10.1",
+    "prettier": "3.7.4",
+    "tsx": "4.23.1",
+    "typescript": "5.9.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "8.5.10"
+    }
+  }
+}

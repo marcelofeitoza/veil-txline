@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "types": ["node"]
+  },
+  "include": [
+    "*.ts",
+    "../apps/api/src/**/*.ts",
+    "../packages/client/src/**/*.ts"
+  ]
+}

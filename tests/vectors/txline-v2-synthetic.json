@@ -1,0 +1,58 @@
+{
+  "$schema": "./txline-v2-synthetic.schema.json",
+  "name": "veil-txline-v2-synthetic-1",
+  "synthetic": true,
+  "description": "Invented ABI vector; contains no TxLINE sports data or API response.",
+  "input": {
+    "timestampMs": "1700000000000",
+    "maxTimestampMs": "1700000299999",
+    "fixtureId": "42",
+    "updateCount": 2,
+    "eventStatsSubTreeRoot": { "sequentialBytesFromHex": "00" },
+    "subTreeProof": [
+      { "sequentialBytesFromHex": "20", "isRightSibling": false }
+    ],
+    "mainTreeProof": [
+      { "sequentialBytesFromHex": "40", "isRightSibling": true },
+      { "sequentialBytesFromHex": "60", "isRightSibling": false }
+    ],
+    "eventStatRoot": { "sequentialBytesFromHex": "80" },
+    "stats": [
+      {
+        "key": 1,
+        "value": 2,
+        "period": 100,
+        "proof": [{ "sequentialBytesFromHex": "a0", "isRightSibling": true }]
+      },
+      {
+        "key": 2,
+        "value": 1,
+        "period": 100,
+        "proof": [
+          { "sequentialBytesFromHex": "c0", "isRightSibling": false },
+          { "sequentialBytesFromHex": "e0", "isRightSibling": true }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "totalProofNodes": 6,
+    "validationInputLength": 342,
+    "validationInputSha256": "6f8272a5bbfdb1b1560d681e71866578a5084ae3763214b24e379430aff820ae",
+    "strategyHex": "000000000001000000010001010100000002",
+    "txlineInstructionLength": 368,
+    "txlineInstructionSha256": "570345e9e1c8d77992c4ce3bfc5dfdd8f365e0cc123e3a54c02eccba67d562df",
+    "veilResolveDataLength": 345,
+    "veilResolveDataSha256": "2e0b3778c56beb149009a924e33a0826847f3c20383ef99f90c4f730e8012b5d",
+    "epochDay": 19675,
+    "dailyRoot": "FyLytXEGvCCgYTfwi8QC7DrVCbv37ecWCqvdC2AJWe5R",
+    "rootBump": 255
+  },
+  "limits": {
+    "validationInputFormula": "144 + 33N",
+    "legacyTransactionWithComputeBudgetFormula": "456 + 33N",
+    "maxNetworkTransactionBytes": 1232,
+    "maxProofNodesWithComputeBudget": 23,
+    "maxValidationInputBytes": 903
+  }
+}
